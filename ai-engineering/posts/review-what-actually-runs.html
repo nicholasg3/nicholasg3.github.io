@@ -34,13 +34,13 @@
       </header>
 
       <article class="article-body">
-        <p class="manual-cta">Part of <a href="automations-that-run-without-me.html">Fourteen Automations That Run Without Me</a>.</p>
-
         <p>The obvious way to build an automated code reviewer is to point a model at your repository and let it read. This fails in a specific and boring way: the repository is mostly not the system. It contains experiments, abandoned branches of thought, scripts you wrote once, vendored code you did not write, and a mirror of somebody else's data. A reviewer that treats all of it equally spends most of its budget on files that could be deleted without anyone noticing, and reports findings you will never act on.</p>
 
         <p>The system is the small subset the machine actually executes at 3 a.m. That subset is discoverable, it is much smaller than the repository, and it changes slowly. Find it first.</p>
 
         <blockquote>Your repository is not your system. Your crontab is closer.</blockquote>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/review-what-actually-runs/review-flashlight.svg" alt="A stick figure labelled the reviewer shines a flashlight on three boxes marked 3 a.m. among shelves of faint boxes." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. The reviewer reads only what the night jobs touch. Everything else can wait.</figcaption></figure>
 
         <h2>Step one: the census</h2>
 
@@ -119,13 +119,31 @@
           </table>
         </div>
 
-        <p>Note the third row in particular. "Exit successfully" when the tracker is unreachable is a deliberate choice: an infrastructure outage elsewhere should not turn into a failing job here, because a failing job trains you to ignore alerts. Log loudly, degrade, carry on.</p>
+        <p>Note the second row in particular. "Exit successfully" when the tracker is unreachable is a deliberate choice: an infrastructure outage elsewhere should not turn into a failing job here, because a failing job trains you to ignore alerts. Log loudly, degrade, carry on.</p>
 
         <h2>Proving it before scheduling it</h2>
 
-        <p>The reviewer does not get a schedule until its self-test passes, and the self-test runs without a model and without network writes. It checks that the census parses a fixture crontab and unit list; that the ledger arithmetic is right in both directions (a new commit makes a file due, a recorded review makes it not due); that deduplication against open issues works with a stubbed tracker; that the report renders; that the cap stops the run at the limit; that the kill switch short-circuits. For the automatic-fix path it additionally proves that a failing verifier restores the original file and leaves a backup, and that the per-run fix cap holds.</p>
+        <p>The reviewer gets no schedule until its self-test passes, with no model and no network writes: the census parses a fixture schedule, the ledger arithmetic holds in both directions, and the spend cap and the kill switch each stop the run. The test to write first proves that a failing verifier restores the original file, because an automatic fixer whose revert does not work is not a productivity tool; it is a randomiser with commit access.</p>
 
-        <p>That last test is the one to write first. An automatic fixer whose revert does not work is not a productivity tool; it is a randomiser with commit access.</p>
+        <h2>What I would change after a few more months</h2>
+
+        <p>The design above is better at choosing what to read than at trusting what it fixes. Three things went wrong often enough that I would build them in from the start.</p>
+
+        <h3>A passing verifier is weaker evidence than it looks</h3>
+
+        <p>The case for committing a fix when the syntax check and the self-test pass is a good one. Those are the checks a careful engineer runs before committing, and a reviewer that still asks for a human after they pass has only moved the work back to the human. The trouble is what those checks were written to catch. They existed before the finding, so they almost never exercised the path the finding was about. A patch could pass all of them and still not touch the bug, or quietly break the next case along. The checks proved that nothing old had broken. They could not prove that the new problem was gone.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/review-what-actually-runs/review-patch.svg" alt="A stick figure labelled the old checks lights up a patched pipe with a blue tick, while a new leak drips from a joint further along, outside the light." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. The old checks light up the patch and pass it. The next leak is further along, where they never looked.</figcaption></figure>
+
+        <p>What does prove it is a test that fails on the old code and passes on the new code, written by a different model from the one that wrote the patch, so the fixer is not grading its own work. I would also allow one fix per file per run. When three fixes land together and something breaks, no one can say which fix caused it.</p>
+
+        <h3>The costly failures sit between files, not inside them</h3>
+
+        <p>Reviewing file by file is a sound default: most early findings were local, and a file is a unit a model can read whole. The failures that cost me most later were at the edges. An outside service changed the order of the lines it returned. A login expired without a sound. A tool waited for an approval that nobody was awake to give. Each file was correct on its own terms, so a file-level review passed each one. The cheap repair is to keep a recorded real response from every service a job depends on, and to test the parsing code against that recording rather than against a fake written from memory. A fake written from memory carries the same assumption as the bug.</p>
+
+        <h3>A job that exits cleanly can also do nothing</h3>
+
+        <p>I still think an outage in the issue tracker should not turn into a failing review job, for the reason given above. But a job that degrades quietly every night shows green every night. The reviewer should send one alert the first time it degrades on a given day, and a separate check should raise an alarm when no report has arrived for two nights. Its health is the report that reaches me, not its exit code.</p>
 
         <h2>What to copy</h2>
 
@@ -133,7 +151,8 @@
           <li><strong>Build the census before the reviewer.</strong> It is a few dozen lines, it needs no model, and it will surprise you.</li>
           <li><strong>Make priority a formula you can print.</strong> Usage times staleness. If you disagree with tonight's three files, you can look at the arithmetic instead of at a prompt.</li>
           <li><strong>Demand a failure scenario.</strong> This single rule is the difference between a signal and a mailing list.</li>
-          <li><strong>Let it fix only what a verifier can judge, and prove the revert.</strong></li>
+          <li><strong>Let it fix only what a new test can judge, and prove the revert.</strong> The test must fail before the fix and pass after it, and someone other than the fixer writes it.</li>
+          <li><strong>Test the edges against recorded replies, not remembered ones.</strong></li>
         </ol>
 
         <p class="manual-cta">Read next: <a href="security-check-with-no-model.html">A Security Check With No Model in It</a> — the same attention discipline, applied monthly, with no model calls at all.</p>
