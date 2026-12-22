@@ -141,13 +141,17 @@
 
         <p>What does prove it is a test that fails on the old code and passes on the new code, written by a different model from the one that wrote the patch, so the fixer is not grading its own work. I would also allow one fix per file per run. When three fixes land together and something breaks, no one can say which fix caused it.</p>
 
-        <h3>The costly failures sit between files, not inside them</h3>
+        <h3>The costly failures sat at the edges between files</h3>
 
-        <p>Reviewing file by file is a sound default: most early findings were local, and a file is a unit a model can read whole. The failures that cost me most later were at the edges. An outside service changed the order of the lines it returned. A login expired without a sound. A tool waited for an approval that nobody was awake to give. Each file was correct on its own terms, so a file-level review passed each one. The cheap repair is to keep a recorded real response from every service a job depends on, and to test the parsing code against that recording rather than against a fake written from memory. A fake written from memory carries the same assumption as the bug.</p>
+        <p>Reviewing file by file is a sound default: most early findings were local, and a file is a unit a model can read whole. The failures that cost me most later were at the edges. An outside service changed the order of the lines it returned. A login expired without a sound. A tool waited for an approval that nobody was awake to give. Each file was correct on its own terms, so a file-level review passed each one. The cheap repair is to keep a recorded real response from every service a job depends on, and to test the parsing code against that recording. A fake reply written from memory carries the same wrong assumption as the code it is meant to test.</p>
 
         <h3>A job that exits cleanly can also do nothing</h3>
 
-        <p>I still think an outage in the issue tracker should not turn into a failing review job, for the reason given above. But a job that degrades quietly every night shows green every night. The reviewer should send one alert the first time it degrades on a given day, and a separate check should raise an alarm when no report has arrived for two nights. Its health is the report that reaches me, not its exit code.</p>
+        <p>The failure-mode table above has the reviewer exit successfully when the issue tracker is down. It writes its findings to the report, logs the problem, and stops. I still think that choice is right. If another system's outage made the reviewer fail, I would get failure alerts for problems that are not in the reviewer, and I would soon learn to ignore them.</p>
+
+        <p>The choice has a cost. The scheduler records a success every night, whatever happened inside the run. If the tracker stays broken for a week, or the report quietly stops being written, nothing on the dashboard changes. The job looks healthy for days while nothing useful comes out of it.</p>
+
+        <p>Two small checks close that gap and keep the original choice. The first time in a day that the reviewer falls back to the report-only path, it sends one alert; any later fallbacks that day stay quiet, so one outage gives one message. Separately, a small job looks for the nightly report each morning and raises an alarm when none has arrived for two nights in a row. So I now judge the reviewer by whether its report reached me this morning. The exit code only tells me that the process ended.</p>
 
         <figure class="post-figure" style="margin:34px 0;"><img src="figures/review-what-actually-runs/review-quiet.svg" alt="A hand-drawn table for Monday, Tuesday and Wednesday. Each night the job shows a blue tick and exit 0. A report arrived only on Monday; Tuesday and Wednesday are empty, marked nothing, and no alarm." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 5. Three green nights. Only one report arrived, and nothing raised an alarm.</figcaption></figure>
 
@@ -158,7 +162,7 @@
           <li><strong>Make priority a formula you can print.</strong> Usage times staleness. If you disagree with tonight's three files, you can look at the arithmetic instead of at a prompt.</li>
           <li><strong>Demand a failure scenario.</strong> This single rule is the difference between a signal and a mailing list.</li>
           <li><strong>Let it fix only what a new test can judge, and prove the revert.</strong> The test must fail before the fix and pass after it, and someone other than the fixer writes it.</li>
-          <li><strong>Test the edges against recorded replies, not remembered ones.</strong></li>
+          <li><strong>Test the edges against recorded replies from the real services.</strong></li>
         </ol>
 
         <p class="manual-cta">Read next: <a href="security-check-with-no-model.html">A Security Check With No Model in It</a> — the same attention discipline, applied monthly, with no model calls at all.</p>
