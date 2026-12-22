@@ -131,7 +131,7 @@
 
         <h2>What I would change after a few more months</h2>
 
-        <p>The design above is better at choosing what to read than at trusting what it fixes. Three things went wrong often enough that I would build them in from the start.</p>
+        <p>The design above is better at choosing what to read than at trusting what it fixes. Four things went wrong often enough that I would build them in from the start.</p>
 
         <h3>A passing verifier is weaker evidence than it looks</h3>
 
@@ -145,6 +145,16 @@
 
         <p>Reviewing file by file is a sound default: most early findings were local, and a file is a unit a model can read whole. The failures that cost me most later were at the edges. An outside service changed the order of the lines it returned. A login expired without a sound. A tool waited for an approval that nobody was awake to give. Each file was correct on its own terms, so a file-level review passed each one. The cheap repair is to keep a recorded real response from every service a job depends on, and to test the parsing code against that recording. A fake reply written from memory carries the same wrong assumption as the code it is meant to test.</p>
 
+        <h3>Some failures only appear when the whole pipeline runs</h3>
+
+        <p>The case for testing each part on its own is strong. A unit test is fast and cheap, it gives the same answer every time, and when it fails it points at one function. A full run of an agent pipeline is slow, spends model calls, can behave differently from one run to the next, and when it fails it is hard to say which part caused it. So the usual practice, and mine, is to test the parts carefully and expect parts that each work to work together.</p>
+
+        <p>The failures that hurt most came from the way the parts behaved together, on real inputs, at 3 a.m. with nobody watching. The clearest case involves agents. Several steps in my pipelines are run by models, and during a run a model may decide that a step looks unsafe and stop. From the agent's point of view, the pause is reasonable. Nothing downstream knows that the agent is waiting, though, so the whole pipeline sits still until a person notices and steps in, and that can take days. Every part had passed its own tests, because no test put the agent in front of the input that worried it, with the permissions and context it has in a real run.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/review-what-actually-runs/review-pause.svg" alt="A conveyor belt with four stations, fetch, draft, check and publish, each with a blue tick. Between draft and check a stick figure labelled an agent holds up a sign: paused, this step looks unsafe. Work piles up behind it, a clock reads day 2: waiting for a human, and nothing comes out at the end." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 5. Every part passed its own tests. In a real run, one agent pauses the line, and nothing reaches the end until a person steps in.</figcaption></figure>
+
+        <p>The repair is to rehearse the whole system before trusting it. I would run the full pipeline end to end on a copy of real inputs, with its live effects switched off, over many cycles and across a week boundary. Then I would break it on purpose: an empty input, a dead tool, an expired login, an agent that refuses a step. The rehearsal passes only if the monitoring notices each break and says where it happened. And every pause should name who has to act and by when. A pause with no named owner should count as an alert at once.</p>
+
         <h3>A job that exits cleanly can also do nothing</h3>
 
         <p>The failure-mode table above has the reviewer exit successfully when the issue tracker is down. It writes its findings to the report, logs the problem, and stops. I still think that choice is right. If another system's outage made the reviewer fail, I would get failure alerts for problems that are not in the reviewer, and I would soon learn to ignore them.</p>
@@ -153,7 +163,7 @@
 
         <p>Two small checks close that gap and keep the original choice. The first time in a day that the reviewer falls back to the report-only path, it sends one alert; any later fallbacks that day stay quiet, so one outage gives one message. Separately, a small job looks for the nightly report each morning and raises an alarm when none has arrived for two nights in a row. So I now judge the reviewer by whether its report reached me this morning. The exit code only tells me that the process ended.</p>
 
-        <figure class="post-figure" style="margin:34px 0;"><img src="figures/review-what-actually-runs/review-quiet.svg" alt="A hand-drawn table for Monday, Tuesday and Wednesday. Each night the job shows a blue tick and exit 0. A report arrived only on Monday; Tuesday and Wednesday are empty, marked nothing, and no alarm." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 5. Three green nights. Only one report arrived, and nothing raised an alarm.</figcaption></figure>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/review-what-actually-runs/review-quiet.svg" alt="A hand-drawn table for Monday, Tuesday and Wednesday. Each night the job shows a blue tick and exit 0. A report arrived only on Monday; Tuesday and Wednesday are empty, marked nothing, and no alarm." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 6. Three green nights. Only one report arrived, and nothing raised an alarm.</figcaption></figure>
 
         <h2>What to copy</h2>
 
@@ -163,6 +173,7 @@
           <li><strong>Demand a failure scenario.</strong> This single rule is the difference between a signal and a mailing list.</li>
           <li><strong>Let it fix only what a new test can judge, and prove the revert.</strong> The test must fail before the fix and pass after it, and someone other than the fixer writes it.</li>
           <li><strong>Test the edges against recorded replies from the real services.</strong></li>
+          <li><strong>Rehearse the whole pipeline, then break it on purpose.</strong> Run it end to end on real inputs with live effects off, and check that your monitoring sees each failure you cause.</li>
         </ol>
 
         <p class="manual-cta">Read next: <a href="security-check-with-no-model.html">A Security Check With No Model in It</a> — the same attention discipline, applied monthly, with no model calls at all.</p>
