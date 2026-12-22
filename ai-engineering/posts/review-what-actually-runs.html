@@ -83,13 +83,13 @@
 
         <h2>The rule that kills most findings</h2>
 
-        <p>One hard rule does more for signal quality than the rubric does: <strong>never file an issue about style alone. A finding needs a failure scenario — with input X, outcome Y happens.</strong></p>
+        <p>Each problem the reviewer reports is a finding, and each finding becomes an issue in my tracker for someone to fix. One hard rule decides more about whether those issues are worth reading than the six-item rubric does: <strong>the reviewer may not file an issue about style alone. Every finding must include a failure scenario, which names an input and the bad outcome it causes.</strong> For example: "if the date field arrives empty, the job deletes yesterday's report."</p>
 
-        <p>Models are extremely willing to tell you that a variable name is unclear, that a function is long, or that error handling "could be improved". All of that is true of all code, which makes it worthless as a nightly signal. Requiring a concrete failure scenario forces the model to either demonstrate a real path to a bad outcome, or say nothing. It cuts volume hard, and what survives is worth reading.</p>
+        <p>Without this rule, models fill the report with style comments: a variable name is unclear, a function is long, error handling "could be improved". Each comment may be fair, yet the same could be said of almost any file, so a nightly list of them tells me nothing about where the real risk is. The failure scenario changes the model's task. It must show a concrete way the code goes wrong, or report nothing for that file. The number of findings drops sharply, and the ones left are worth my time.</p>
 
         <figure class="post-figure" style="margin:34px 0;"><img src="figures/review-what-actually-runs/review-sieve.svg" alt="Paper slips with findings fall into a funnel labelled: name the input and what breaks. Style remarks such as this name is unclear are diverted as true of all code; only the slip saying with input X, Y breaks comes through." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. Style remarks are true of all code, so they never get through. Only a finding with a failure scenario reaches me.</figcaption></figure>
 
-        <p>Two supporting rules: never review a file outside the census, and if the model fails or returns unparseable output twice for a file, skip it and log it. Never file a finding you could not parse. A half-understood finding is a future hour wasted.</p>
+        <p>Two smaller rules support it. The reviewer never reads a file outside the census, the list of code the machine actually runs. And when the model fails on a file, or twice returns output the script cannot parse, the reviewer skips that file and logs it. It never files a finding it could not parse, because working out later what a half-understood finding meant costs an hour.</p>
 
         <h2>When the reviewer may fix it itself</h2>
 
