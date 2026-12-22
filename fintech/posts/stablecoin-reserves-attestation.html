@@ -31,11 +31,15 @@
 
       <blockquote>What a stablecoin holder is buying is the reserve, the redemption path and the attestation regime. The token is how that reaches them.</blockquote>
 
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/stablecoin-reserves-attestation/reserves-behind.svg" alt="A stick figure looks at a token set in a wall. Behind the wall are a reserve of cash, T-bills and repo, a desk that redeems at $1, and an accountant with a clipboard." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. The holder sees the token. What the holder owns sits behind it: the reserve, the way to redeem it at $1, and the monthly check on both.</figcaption></figure>
+
       <h2>What an attestation actually says</h2>
 
       <p>An attestation is a time-stamped examination of management's assertions under a defined scope, and it covers much less than a full audit of the risks an issuer faces. The <a href="https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202206081">DFS press release accompanying the guidance</a> stressed monthly examination by an independent U.S.-licensed certified public accountant (CPA) applying American Institute of Certified Public Accountants (AICPA) attestation standards. That work typically checks whether the fair value of reserves meets outstanding stablecoin units on the report dates, and whether the reserve conditions set by supervisors are met. It gives no assurance that every banking counterparty will open on Monday.</p>
 
       <p>Circle's public materials describe the same limits from the issuer's side. Its <a href="https://www.circle.com/transparency">Transparency &amp; Stability</a> page states that a Big Four firm provides monthly third-party assurance that the value of USDC reserves is greater than USDC in circulation, prepared to AICPA standards, alongside weekly reserve disclosure and mint/burn flows. Holders should treat that cadence as part of the product. What the PDF is worth depends on the lag, the scope, whether report dates are sampled at random, and whether liabilities are reconciled as well as assets.</p>
+
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/stablecoin-reserves-attestation/reserves-snapshot.svg" alt="A timeline of days with a camera over two report dates. On each date the reserves cover the tokens. The days between are marked in blue, and an arrow shows the report coming out after the date." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. A monthly attestation checks that the reserves cover the tokens on each report date, and the report comes out some time later. The days between report dates are outside the check, and a bank can fail in them.</figcaption></figure>
 
       <h2>When "backed" still depegs</h2>
 
@@ -43,9 +47,13 @@
 
       <p>Monthly attestations came through the episode useful but incomplete. Holders also needed to know, continuously, where the cash sat, which deposits were uninsured and how fast par redemption works when banks are closed. Integrators who had only filed the latest examination PDF were holding a month-old picture of reserves that had moved in a weekend.</p>
 
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/stablecoin-reserves-attestation/reserves-weekend.svg" alt="Four bank buildings hold the reserve. One, in blue, is crossed out: about $3.3 billion, about 8% of the reserve. A stick figure on the right holds up a note that says last month: covered." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. In March 2023 about $3.3 billion, roughly 8% of a USDC reserve near $40 billion, sat at Silicon Valley Bank when it failed. An integrator with only the last attestation held a report that still said the reserve was covered.</figcaption></figure>
+
       <h2>Design without redeemable reserves</h2>
 
       <p>Algorithmic designs show what a reserve does by failing without one. In May 2022 TerraUSD (UST) lost its dollar peg and collapsed along with LUNA. The <a href="https://www.congress.gov/crs_external_products/IN/PDF/IN11928/IN11928.1.pdf">Congressional Research Service brief on algorithmic stablecoins and the TerraUSD crash</a> described a dual-token arbitrage mechanism that had none of the cash-and-Treasury reserve stack DFS later codified for supervised USD coins. A <a href="https://www.richmondfed.org/publications/research/economic_brief/2022/eb_22-24">Richmond Fed Economic Brief</a> walked through how the algorithmic defense broke under selling pressure. Holders found there was no reliable route to liquid par assets at scale, and that followed directly from how the coin had been designed.</p>
+
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/stablecoin-reserves-attestation/reserves-terra.svg" alt="Left: a $1 coin sits on boxes of cash and T-bills. Right: a UST coin rests on a LUNA coin over an empty dashed box marked no reserve, and both are falling." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 4. A reserve-backed coin can be redeemed for the cash and T-bills under it. TerraUSD was held up by a second token, LUNA, with no reserve underneath, and in May 2022 both fell together.</figcaption></figure>
 
       <h2>How firms score the reserve path</h2>
 
@@ -129,6 +137,8 @@
 
       <p>For issuers supervised in New York, DFS guidance in effect scores several of those rows, and Circle's transparency program covers frequency and public PDFs for USDC. Neither removes run dynamics, because money-like liabilities still reward whoever leaves first when confidence drops. If redemption is gated, delayed or limited to large counterparties, smaller holders discover they held a different product from the one the landing page implied.</p>
 
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/stablecoin-reserves-attestation/reserves-doors.svg" alt="A door marked redeem at $1, large accounts only, with a market maker going in. Two small holders walk to a market stall marked sell for less than $1." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 5. When only large accounts can redeem at $1, small holders can only sell in the market, and in a run the market price drops below $1.</figcaption></figure>
+
       <p>Issuers compete on disclosure the way money-market funds compete on holdings reports. Weekly reserve pages, named custodians and AICPA examination PDFs earn their keep when redemption desks and market makers actually use them, and they fall short when they say nothing about bank concentration or weekend access. Federal frameworks for payment stablecoins may add reserve and disclosure rules over time, but they would build on what DFS guidance, Circle's transparency program, Terra's failure and the SVB week have already shown about where the product lives.</p>
 
       <p>For payment platforms, treasurers and wallet brands, chain choice and yield wrappers should stay secondary until reserve composition, segregation, attestation scope and contractual redemption are documented from primary sources. Where those fields cannot be filled in, the firm does not know enough about the product to treat the token as cash. Filling them in does not end the work: bank concentration and report lag still need monitoring, because in March 2023 the market priced the reserve path in real time.</p>
@@ -162,12 +172,12 @@
 
     <aside class="article-side" aria-label="Issue notes">
       <section class="side-card">
-        <span class="section-label">Reader Decision</span>
+        <span class="section-label">The question</span>
         <strong>Score the reserve path, not the ticker.</strong>
         <p>Before integrating a payment stablecoin, fill reserve mix, custodian, attestation firm and lag, redemption eligibility, and bank-concentration hypotheses from primary documents.</p>
       </section>
       <section class="side-card">
-        <span class="section-label">Market Signal</span>
+        <span class="section-label">Why now</span>
         <strong>Attestation quality is competing product design.</strong>
         <p>DFS-style monthly AICPA exams and public reserve pages are becoming table stakes. Markets still reprice when reserve access fails between report dates.</p>
       </section>

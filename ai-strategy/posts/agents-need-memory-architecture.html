@@ -55,6 +55,8 @@
 
         <p>Trouble starts when the two layers are run as unrelated engineering surfaces. Prompt owners ship weekly and model owners ship quarterly, and neither team is responsible for checking that the rule still matches the weight. So when behaviour breaks, debugging means digging through two histories kept on two clocks. Recent technical work on learning experiential rules and policies jointly, and on co-failure ceilings in multi-model routing, describes the same split from the research side. Practitioners rarely cite those papers. They build the split anyway, under names such as session attributes, long-term memory servers and context engineering.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/agents-need-memory-architecture/memory-clocks.svg" alt="On the left, a prompt rule reads &#x27;always ask for the account number first&#x27;, and a person can open it; it changes every week. On the right, model weights are a box of dots with no sentence to open; they change once a quarter. Between them, in blue: do they still agree? Nobody is asked to check." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. A prompt rule is a sentence people can open and edit, and it changes weekly. The same habit in the weights has no sentence to read, and it changes quarterly. No team is responsible for checking that the two still match.</figcaption></figure>
+
         <h2>Three Episodes From the Field</h2>
 
         <p>Coding and constant comparison produced a process in three episodes. Operators can use them as a diagnostic sequence; they are analytic patterns, and no firm is bound to pass through them in order as a corporate lifecycle.</p>
@@ -135,6 +137,8 @@
 
         <p>As LangGraph-style agents or custom fleets scale, builders report hitting walls on session persistence, per-user memory and scoped context. Practitioner blogs recast the work as context engineering and urge product managers to take ownership of episodic, semantic and procedural layers. The field spends heavily on tooling and very little on institutional reconciliation, meaning a named role that settles the conflict when a prompt rule forbids a refund path that a fine-tuned policy still proposes.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/agents-need-memory-architecture/memory-conflict.svg" alt="An agent stands between a prompt rule that says &#x27;no refund on this path&#x27; and fine-tuned weights that say &#x27;offer the refund&#x27;. A customer waits. An empty chair is labelled &#x27;the role that settles it: empty&#x27;." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. The prompt rule forbids a refund path that the fine-tuned policy still proposes. The customer sees the result, and there is no named role to settle which one wins.</figcaption></figure>
+
         <p>For strategy, that gap is the main finding. Public discourse optimises persistence and observability first, and governance ownership comes later, often after an incident customers have already seen.</p>
 
         <h2>Two Mechanisms</h2>
@@ -142,6 +146,8 @@
         <p><strong>Experience retention pressure.</strong> Production agents build up interaction histories, tool results and exceptions that demos throw away. When a workflow runs over days, retention becomes a design requirement.</p>
 
         <p><strong>Storage system mismatch.</strong> Human-editable rules and slower parameter updates have different owners, release cadences and audit trails. Session caches and vector stores sit between them as temporary glue, and without a reconciliation policy they settle in as permanent parts of the product.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/agents-need-memory-architecture/memory-glue.svg" alt="Two panels. First, prompt rules and model weights are joined by two strips of tape: session cache and vector store. Later, more strips (session attributes, middle layer) hold them together. Below: no rule for which one wins when rules and weights disagree." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. Session caches and vector stores start as temporary glue between rules and weights. Without a reconciliation policy, more layers are added and the glue becomes a permanent part of the product.</figcaption></figure>
 
         <h2>What Operators Should Change</h2>
 
@@ -270,7 +276,7 @@
 
       <aside class="article-side" aria-label="Issue notes">
         <section class="side-card">
-          <span class="section-label">Reader Decision</span>
+          <span class="section-label">The question</span>
           <strong>Name every memory store the agent writes, and name the owner of reconciliation.</strong>
           <p>Map prompt rules, caches, vectors, and weights before the next multi-step agent ships.</p>
         </section>

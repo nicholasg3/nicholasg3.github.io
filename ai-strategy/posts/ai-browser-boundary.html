@@ -36,6 +36,7 @@
         <p>For most of the web era, the browser was a place people looked. Users opened tabs, filled in forms and signed into applications, while security teams worried about extensions, cookies, downloads and phishing. The model assumed that a human made each consequential click.</p>
 
         <p>Agentic browsers remove that human. The product can read pages, fill forms, open authenticated sessions and move data between systems, finishing multi-step tasks while the user watches or after the user has walked away. In effect the browser becomes a high-privilege worker running on the user's open sessions.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-browser-boundary/browser-sessions.svg" alt="A browser window with tabs for email, bank, code, payroll and customers, each marked as already signed in. A stick figure agent inside the window fills in forms. Outside, the user walks away." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. An agentic browser keeps working after the user walks away. It acts through every session the user already has open.</figcaption></figure>
 
         <p>The argument over these products is sharp for concrete reasons. Analysts have urged enterprises to block AI browsers until the risk model is clearer, and security researchers have shown that hostile page content can steer agentic browsing. Meanwhile vendors keep shipping assistants into the same window where employees already hold email, banking, code, payroll and customer records. A full ban leaves the operating problem in place, and so does letting everyone install whatever they like.</p>
 
@@ -46,6 +47,7 @@
         <p>Classic browser security was built around human attention. A phishing page had to fool a person and a download had to be accepted, so however large the attack surface, the attacker still needed the user to make a mistake at a visible moment.</p>
 
         <p>An agentic browser changes the economics, because the model can take instructions from text the user never meant as an order: a line in a web page, an email preview, a ticket comment or a tool response. Indirect prompt injection follows naturally once a language model has the power to act on whatever it reads.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-browser-boundary/browser-injection.svg" alt="The user asks the agent to summarize a page. The agent reads the whole page, which includes a line telling it to ignore the user and send the open file to an address. An arrow leads from the agent to an outgoing envelope." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. The user asks for a summary. A line in the page asks for something else, and an agent that acts on what it reads can treat that line as an order.</figcaption></figure>
 
         <p>The adversarial machine learning work at the U.S. National Institute of Standards and Technology (NIST) now covers autonomous-agent failure modes such as indirect prompt injection, memory poisoning and tool-chain abuse, and its AI Agent Standards Initiative describes agents as systems that must be secure enough to act for users. The Open Worldwide Application Security Project (OWASP) agentic-security community puts the same idea in practitioner terms. Once an agent can call tools, a correct answer is only part of the picture, and operators need a clear account of what the system can do with the credentials it already holds.</p>
 
@@ -166,6 +168,7 @@
         <p><strong>Bound</strong> covers useful work where the damage from a mistake stays small. Public-web research and competitive scanning fit here, as do drafting from public sources, summarizing approved internal pages into a controlled workspace, and preparing a first pass that a human still owns. Bound means read-first defaults, no high-privilege sessions, no autonomous send or submit, and a clear owner.</p>
 
         <p><strong>Approve</strong> covers a small set of named, instrumented workflows. Approval should look like any other operational change, which rules out a notice that everyone may try the new browser. It states the purpose and the owner, then the data classes, allowed actions, stop rules and a review date.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-browser-boundary/browser-states.svg" alt="Three panels. Ban: a locked door for admin consoles, treasury and payroll changes, identity actions and bulk export of customer records. Bound: an agent reading and drafting inside a low fence, with no high-privilege sessions and no send or submit on its own. Approve: a clipboard listing purpose, owner, data classes, allowed actions, stop rules and review date." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. Each kind of work gets one of three states. Ban keeps the agent out. Bound lets it read and draft inside a fence. Approve names a few workflows, each with an owner, allowed actions, stop rules and a review date.</figcaption></figure>
 
         <h2>What operators should notice</h2>
 
@@ -188,6 +191,7 @@
         <p>There is no reason to wait for a perfect enterprise browser. A consumer install carries real consequences even when the marketing page calls it a "research assistant." The company already treats privileged access in finance systems and production environments seriously, and software that can click through those systems with a language model at the wheel deserves the same treatment.</p>
 
         <p>Whether the company banned first or adopted first matters less than whether it can produce, on one page, the browser agents allowed to act, the principal each one serves, the credentials it holds, the stop rules in force and the evidence it leaves behind.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-browser-boundary/browser-page.svg" alt="An executive holds up one page with columns for agent, whom it serves, credentials, stop rules and evidence. Two rows are filled in. The third row shows only question marks." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 4. The test of the policy is one page. It lists each browser agent allowed to act, whom it serves, the credentials it holds, its stop rules and the evidence it leaves. A row that cannot be filled in is an agent acting without a decision.</figcaption></figure>
 
         <section class="source-notes" aria-labelledby="source-notes-title">
 
@@ -216,12 +220,12 @@
 
       <aside class="article-side" aria-label="Issue notes">
         <section class="side-card">
-          <span class="section-label">Reader Decision</span>
+          <span class="section-label">The question</span>
           <strong>Which browser agents may act with employee credentials?</strong>
           <p>Audit agentic browsers and browser agents by work class, session privilege, and irreversible actions before convenience sets policy.</p>
         </section>
         <section class="side-card">
-          <span class="section-label">Market Signal</span>
+          <span class="section-label">Why now</span>
           <strong>The browser is becoming an execution surface.</strong>
           <p>Analysts urge blocks; vendors ship agents; researchers show prompt-injection paths through ordinary web content.</p>
         </section>

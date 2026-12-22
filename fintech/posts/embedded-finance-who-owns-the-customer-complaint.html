@@ -29,6 +29,8 @@
 
       <p>Embedded finance sells that split as progress, and for distribution it is: checkout, payroll or a consumer app can offer banking surfaces without anyone building a bank. The split is also how these products fail. When records diverge, support scripts point sideways, because the brand on the screen is usually not the entity that can move the money.</p>
 
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/embedded-finance-who-owns-the-customer-complaint/ef-stack.svg" alt="A customer points at one phone app whose balance reads frozen. Dashed lines run from the app down to three boxes: the platform that markets the app, the middleware that routes deposits and keeps a sub-ledger, and the bank that holds the funds. Curved arrows pass the ticket from each box to the next." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. The customer sees one app. Underneath, three firms each hold part of the product, and each can say the frozen balance is another firm&#x27;s ticket.</figcaption></figure>
+
       <blockquote>An app can look like one product and still have no single firm accountable when the ledgers disagree.</blockquote>
 
       <h2>What Synapse made concrete</h2>
@@ -36,6 +38,8 @@
       <p>Synapse Financial Technologies sat in the middle of that stack. According to the <a href="https://www.consumerfinance.gov/enforcement/actions/synapse-financial-technologies-inc/">Consumer Financial Protection Bureau’s enforcement action page</a>, Synapse provided technology and software that bridged nonbank fintech platforms offering banking services to consumers and traditional partner banks. On 22 April 2024, Synapse filed for chapter 11 bankruptcy protection.</p>
 
       <p>The Bureau alleged that Synapse violated the Consumer Financial Protection Act by failing to keep adequate records of where consumers’ funds were, and by failing to keep those records matched to partner banks’ books. Partner banks found that the total they held for consumers was less than the total in Synapse’s records, a shortfall the Bureau put between <strong>$60 million and $90 million</strong>. Consumers could not reach their funds for weeks or months while the banks reconciled, and many did not receive the full amount of their recorded balance. On 21 August 2025 the Bureau filed a complaint and a proposed stipulated final judgment. The court entered the order on 12 September 2025, including injunctive relief and a $1 civil money penalty that opened a path to redress from the civil penalty fund.</p>
+
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/embedded-finance-who-owns-the-customer-complaint/ef-gap.svg" alt="Two stacks of blocks. The left stack, the middleware records of what customers are owed, is taller. The right stack, what the partner banks held, is shorter, and a dashed blue outline marks the missing top. A note says the gap was 60 to 90 million dollars, as the CFPB put it. A depositor stands beside a clock." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. Synapse&#x27;s records said customers were owed more than the partner banks held. The Bureau put the gap at $60 million to $90 million, and depositors waited weeks or months while the books were matched.</figcaption></figure>
 
       <p>What followed was a fight over records. Depositors paid for it. They had used one app, but the legal path ran through a bankrupt middleware firm, several partner banks, bankruptcy trustees and federal enforcement, and none of those parties owned the complaint from start to finish.</p>
 
@@ -47,9 +51,13 @@
 
       <p>Together, the two documents answer the product pitch. A bank can white-label the screen, but liability for consumer protection, deposit recordkeeping and complaint handling stays inside the regulated perimeter, and a middleware failure does not turn a deposit arrangement into a software problem.</p>
 
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/embedded-finance-who-owns-the-customer-complaint/ef-perimeter.svg" alt="On the left, a phone with a sticker that says any brand. In the middle, a faint crossed-out box labelled middleware. On the right, a bank building inside a dashed blue ring labelled the regulated perimeter, with three notes inside: consumer protection, deposit records, complaint handling." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. A bank can put any brand on the screen. Consumer protection, deposit records and complaint handling stay with the bank, and they stay there when the middleware fails.</figcaption></figure>
+
       <h2>Why the brand on the screen takes the first hit</h2>
 
       <p>Customers escalate wherever they already are: they open the app, post the brand name, and file a complaint with the Consumer Financial Protection Bureau naming the company on the card. A bank or program manager may be right that the contract gave day-to-day support to someone else. That does not keep the first public damage off the brand on the card, and examiners can still read complaint quality as evidence about the bank’s third-party program.</p>
+
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/embedded-finance-who-owns-the-customer-complaint/ef-firsthit.svg" alt="A customer on the left sends three notes, a message in the app, a post naming the brand, and a CFPB complaint naming the card, and all three arrows land on a blue box labelled the brand on the card. A faint contract below says support belongs to another firm." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 4. Complaints go to the brand the customer can see. The contract may give support to another firm, but the first public damage lands on the brand on the card.</figcaption></figure>
 
       <p>The gaps show up in ordinary tickets long before any bankruptcy. A dispute needs transaction data the platform has and the bank does not, or core banking data the platform cannot query in real time; a fraud claim can stall on who has authority to freeze a card that the issuer controls; and a wind-down needs an agreed sequence for moving balances when a partner exits. Each of these is settled, or left unsettled, when the partnership is designed, long before a support agent sees it. Firms that launch embedded products without a written path for first response, decision rights, regulator contact and public communications will, I expect, find the gap when complaint volume spikes. Only then do they learn that nobody agreed a RACI chart (who is responsible, accountable, consulted and informed).</p>
 
@@ -146,12 +154,12 @@
 
     <aside class="article-side" aria-label="Issue notes">
       <section class="side-card">
-        <span class="section-label">Reader Decision</span>
+        <span class="section-label">The question</span>
         <strong>Who owns the ticket when the app is down?</strong>
         <p>Before launch, contracts should name first response, decision rights, regulator contact, and public communications. One real ticket should run end to end across platform, middleware, and bank.</p>
       </section>
       <section class="side-card">
-        <span class="section-label">Market Signal</span>
+        <span class="section-label">Why now</span>
         <strong>Supervisors still attach duty to the bank.</strong>
         <p>2023 third-party guidance and the 2024 deposit-arrangement statement treat complaint handling and legal compliance as bank responsibilities even when fintech firms run the screen.</p>
       </section>

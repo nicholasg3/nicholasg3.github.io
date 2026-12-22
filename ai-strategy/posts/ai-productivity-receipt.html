@@ -50,6 +50,7 @@
         <p>Benchmarks are indispensable for model builders and useful for buyers. They give everyone a common scoreboard, show which way capability is moving and help separate serious systems from vapor. A coding benchmark indicates whether an agent can repair repository issues; a reasoning benchmark, whether a model handles harder formal tasks; multimodal scores, whether it can parse richer inputs.</p>
 
         <p>But a benchmark is usually cleaner than a company. Its tasks are bounded, its answers can be scored, its environment is controlled, and everyone involved is pushing to maximize performance against a known test. In a business, requirements arrive half-formed, an answer can be socially correct and commercially wrong, and processes shift once people know a tool is available. Cost may simply move out of production time and into review, integration, exception handling or data cleanup.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-productivity-receipt/receipt-clean.svg" alt="On the left, the benchmark: a neat grid of bounded tasks, each with a blue tick. On the right, in the company: the production time box shrinks from a tall dashed outline to a short box, and arrows carry the cost into blue boxes for review, integration, exceptions and data cleanup." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. A benchmark has bounded tasks with answers that can be scored. In a company, cost can move out of production time and into review, integration, exception handling and data cleanup.</figcaption></figure>
 
         <p>In a boardroom, a rising score lets people swap a hard question about what changed in the operating model for an easy one about whether the model scored higher, and overconfidence follows.</p>
 
@@ -62,6 +63,7 @@
         <p>The later update strengthens that reading. Once AI tools are part of how developers normally work, randomized measurement gets harder, because developers resist working without AI, some run several agents at once and self-reported time becomes less reliable. The treatment changes the labor market being measured, and that difficulty is itself one of the findings.</p>
 
         <p>The Management Science field experiments point the other way: across thousands of developers in enterprise settings, AI coding assistance increased completed tasks on average, and less experienced developers gained more. That result is commercially important. A founder still cannot deposit an average effect size into their own profit and loss statement, so the measurement has to be done locally.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-productivity-receipt/receipt-signpost.svg" alt="A signpost points two ways. One arm says one study: experienced developers took longer. The other says field experiments: more tasks done, on average. A note above says the result depends on task, skill, codebase, tool and how it is measured. A founder at the foot of the post holds a blue measuring tape: measure it in your own workflow." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. Careful studies point in different directions because conditions differ. An average effect from someone else's study does not reach a company's own profit and loss, so the measurement has to be done in its own workflow.</figcaption></figure>
 
         <h2>What counts as proof</h2>
 
@@ -148,6 +150,7 @@
         <h2>Why managers mistake fast output for gains</h2>
 
         <p>AI usually produces visible output well before it produces measurable advantage. Drafts, summaries, patches and spreadsheet formulas appear quickly, and they feel like progress because the blank page is gone. Businesses, though, are paid for decisions, shipped work, reduced risk and customer trust, and getting past the blank page is only an intermediate step towards any of those.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-productivity-receipt/receipt-fast.svg" alt="A person at a desk with a tall, shiny pile of drafts, summaries, patches and formulas that appeared quickly. A long dashed road leads to a blue box of what the business is paid for: decisions, shipped work, lower risk and customer trust." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. Drafts, summaries and patches appear quickly and feel like progress. What the business is paid for, decisions, shipped work, lower risk and customer trust, comes further down the road.</figcaption></figure>
 
         <p>The same tool can produce enthusiasm and disappointment inside one company. A junior analyst may get a real lift because the model scaffolds first drafts and teaches patterns. A senior engineer in a complex repository may slow down because review and correction eat the time saved on generation. Support teams may close easy cases faster while pushing hard ones onto a smaller group of overloaded experts, and founders may write more memos while making fewer decisions.</p>
 
@@ -160,12 +163,14 @@
         <p>For a coding assistant, the economic delta might be merged pull requests, escaped defects, review time or cycle time. For sales tools it might be qualified follow-ups or lower rep admin time, and a strategy desk might care about faster source digestion or higher-quality partner conversations. Customer-support agents live or die on containment rate, adjusted for escalation quality and customer trust.</p>
 
         <p>Most of the weight sits on "adjusted for." Count the output, then count the burden: licenses, prompt and workflow design, data governance, review and rework, audit, incident response, employee training, customer disclosure and managerial attention. Only the net figure, after all of those, belongs in the business case.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-productivity-receipt/receipt-receipt.svg" alt="A long paper receipt. The first line is output gained, with a plus sign. Below it, each with a minus sign: licenses, prompt and workflow design, data governance, review and rework, audit, incident response, employee training, customer disclosure and managerial attention. Under a double line, a blue box says net. A note points at it: only this goes in the business case. The CFO stands beside the receipt." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 4. Count the output, then count the burden that comes with it. Only the net figure, after all of those costs, belongs in the business case.</figcaption></figure>
 
         <h2>A smaller version for founders</h2>
 
         <p>Founders rarely have enough data for formal experiments, but they can still run a before-and-after test on their own operations.</p>
 
         <p>Pick one repeated workflow and set a baseline in plain units, such as hours per memo, days from customer question to answer, bug-fix cycle time or support tickets resolved without founder involvement. Then run the AI-assisted version long enough for the hidden costs to show. Ignore the first dazzling session and count the third, fifth and tenth pass, when the novelty has worn off and edge cases start to appear.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-productivity-receipt/receipt-passes.svg" alt="A timeline of passes through one workflow. The first pass is grey with shine marks and a note to ignore it. The third, fifth and tenth passes are blue, with more edge-case notes piled above each one. A note says count these: the novelty has worn off and the edge cases start to show." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 5. A founder's before-and-after test should ignore the dazzling first session. The third, fifth and tenth passes are the ones to count, because by then the novelty has worn off and edge cases appear.</figcaption></figure>
 
         <p>Next, write one paragraph: "We will keep this tool in this workflow because it changes this unit of work, at this cost, with this owner, under this stop rule." A company that cannot write it is still experimenting, which is a reasonable stage, but the tool should not yet be described as part of its strategy.</p>
 
@@ -224,12 +229,12 @@
 
             <aside class="article-side" aria-label="Issue notes">
         <section class="side-card">
-          <span class="section-label">Reader Decision</span>
+          <span class="section-label">The question</span>
           <strong>What proof counts?</strong>
           <p>Name the proof metric that has to move before an AI pilot becomes an operating commitment.</p>
         </section>
         <section class="side-card">
-          <span class="section-label">Market Signal</span>
+          <span class="section-label">Why now</span>
           <strong>Benchmarks are outrunning accounting.</strong>
           <p>Capability scores, developer-productivity trials, and field experiments now point in different directions unless managers separate task, workflow, economics, and trust.</p>
         </section>

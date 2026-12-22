@@ -29,6 +29,8 @@
 
       <p>Fraudsters want the same properties. Stolen credentials are part of the design problem. The larger part is social engineering that talks a customer into authorizing a payment to a mule account, and once that push is authorized and final, the money has often left before the first support ticket is opened.</p>
 
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/realtime-payments-and-fraud-acceleration/rtp-brake.svg" alt="Two timelines. On the card, wire and batch line, a blue band marks the time between pressing send and the payment becoming final, and a call to the bank inside that band stops the payment. On the instant push line, send and final are side by side, the money goes to a mule account and moves on, and the later call to the bank comes after the money has left." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. On older rails, the delay before a payment became final gave the customer time to call the bank and stop it. On instant rails the payment is final within seconds, so the money has usually moved on before the call.</figcaption></figure>
+
       <blockquote>Realtime rails remove the delay that used to act as a quiet brake on fraud, and authorized push payment scams are the risk that remains.</blockquote>
 
       <h2>APP scams on fast rails</h2>
@@ -37,6 +39,8 @@
 
       <p>As the briefing notes, US consumer protection law generally covers consumers when a payment is <em>unauthorized</em>. APP scams are often treated as authorized, because the customer said yes, so recovery depends on the bank's goodwill or its investigation, with no statutory chargeback right to fall back on. The dispute machinery the card networks built does not carry over to account-to-account push payments.</p>
 
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/realtime-payments-and-fraud-acceleration/rtp-yes.svg" alt="A scammer on the phone says: your account is at risk, move it to this safe account. The customer presses send on a phone. The bank sees that the customer said yes and marks the payment as authorized, so there is no chargeback right and recovery depends on the bank." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. In an APP scam the customer presses send, so the bank records a real authorization. Because the payment counts as authorized, the customer has no statutory chargeback right, and getting the money back depends on the bank.</figcaption></figure>
+
       <p>US person-to-person rails already show the scale. The Kansas City Fed briefing cites a July 2024 staff report from the U.S. Senate Permanent Subcommittee on Investigations: in 2023, customers at the three largest banks participating in Zelle disputed more than <strong>$206 million</strong> worth of Zelle transactions as scams, and scam victims bore more than <strong>80 percent</strong> of the losses. Those figures cover one network in one year.</p>
 
       <h2>The UK made payment providers reimburse APP losses</h2>
@@ -44,6 +48,8 @@
       <p>The United Kingdom treated APP loss allocation as a question of market structure. The Payment Systems Regulator required reimbursement for Faster Payments APP scams, and in policy statement <a href="https://www.psr.org.uk/publications/policy-statements/ps247-faster-payments-app-scams-reimbursement-requirement-confirming-the-maximum-level-of-reimbursement/">PS24/7</a> the PSR confirmed that from <strong>7 October 2024</strong>, payment service providers (PSPs) must reimburse victims of Faster Payments APP scams up to <strong>£85,000</strong> per claim. At that cap, the PSR estimated, <strong>99.8 percent</strong> of Faster Payments APP scams by volume and <strong>90 percent</strong> by value would be fully reimbursed when in scope. Sending and receiving PSPs broadly share the cost. Carve-outs for gross negligence and first-party fraud remain, but the default has flipped: the system absorbs most retail APP losses, which gives firms a direct reason to spend on prevention.</p>
 
       <p>Customer education alone never created that incentive. Once reimbursement is mandatory, Confirmation of Payee, velocity limits, mule detection and warning screens become a cost of doing business. Firms that tracked only payment success rates now find a fraud reimbursement line on the P&amp;L, and controls become a condition of launch.</p>
+
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/realtime-payments-and-fraud-acceleration/rtp-loss.svg" alt="Two panels. In the UK panel, from 7 October 2024, a sending firm and a receiving firm carry a scam-loss sack together, with reimbursement up to 85,000 pounds a claim. In the Zelle 2023 panel, a victim carries a large loss sack, more than 80 percent, and a bank carries a small one, of over 206 million dollars disputed as scams at the three largest banks." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. The UK rule puts most retail APP losses on the sending and receiving payment firms, which gives them a reason to pay for prevention. In the 2023 Zelle figures, scam victims carried more than 80 percent of the losses.</figcaption></figure>
 
       <h2>FedNow leaves fraud control mostly to participants</h2>
 
@@ -158,12 +164,12 @@
 
     <aside class="article-side" aria-label="Issue notes">
       <section class="side-card">
-        <span class="section-label">Reader Decision</span>
+        <span class="section-label">The question</span>
         <strong>Budget fraud before go-live on instant send.</strong>
         <p>Treat APP loss, time-to-freeze, and recovery rate as launch gates. Do not score only payment success rate.</p>
       </section>
       <section class="side-card">
-        <span class="section-label">Market Signal</span>
+        <span class="section-label">Why now</span>
         <strong>Liability design is moving ahead of US rails.</strong>
         <p>The UK’s £85,000 FPS reimbursement rule prices prevention into PSP P&amp;Ls. US APP victims still often bear authorized-push losses.</p>
       </section>

@@ -47,6 +47,8 @@
 
         <p>A company that cannot tell the account from the actor has no answer to the first question an auditor will ask: was this a human decision, an AI recommendation, an AI execution, or a machine step approved by a named human?</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-agent-permission-ledger/perm-actor.svg" alt="An agent holds up a badge marked salesperson's access and uses it to update customer records. The log under the records says the change was made by the salesperson. An auditor asks who acted: a human decision, an AI recommendation, an AI execution, or a step a named human approved. A note says the log cannot tell." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. The agent works through access that was granted to a person, so the log records the person. An auditor then cannot tell a human decision from an AI action.</figcaption></figure>
+
         <h2>Six permissions</h2>
 
         <p>A practical permission list starts with six lines, written plainly enough to get through review by procurement, legal and security as well as engineering.</p>
@@ -145,6 +147,8 @@
 
         <p>The permission table should therefore sit above any single team. Security defines controls and engineering implements scopes and logs; legal decides which external commitments are unacceptable, finance sets cost thresholds, and the business owner defines the task and when to escalate. None of them can set the full scope alone, since it has to reflect all of those risks at once.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-agent-permission-ledger/perm-teams.svg" alt="Five stick figures hold up one long sheet called the permission list. Under them: security sets the controls, engineering builds scopes and logs, legal rules out promises, finance sets cost limits, and the business owner defines the task." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. Each team holds one part of the permission list. Security, engineering, legal, finance and the business owner each set part of the scope, and none of them can set all of it alone.</figcaption></figure>
+
         <h2>Four controls before production</h2>
 
         <p>Before any agent moves from pilot to production, the permission list should require four controls.</p>
@@ -164,6 +168,8 @@
         <h3>4. A kill right</h3>
 
         <p>Someone must be able to pause, disable, roll back or downscope an agent when costs spike, data is exposed, behavior drifts, policy conflicts or an error reaches a customer. If invoking the stop rule needs a committee meeting, the damage will be done before the meeting is convened.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-agent-permission-ledger/perm-stop.svg" alt="A named owner pulls a blue lever that is wired to a box labelled the agent. The lever can pause, roll back, disable or downscope it. Above the agent: costs spike, data is exposed, an error reaches a customer. To the right, three faint figures at a table are a committee that meets after the damage." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. The kill right belongs to a named owner who can pause, roll back, disable or downscope the agent at once. A stop that waits for a committee meeting comes after the damage.</figcaption></figure>
 
         <h2>What buyers should ask vendors</h2>
 
@@ -200,6 +206,8 @@
         <h2>What each unit of autonomy costs</h2>
 
         <p>Permission scoping works best as a control backed by accounting. A well-scoped agent can cut response time, remove friction at handoffs and free expert teams for judgment work. Every unit of autonomy it gets still draws on data access, inference budget, tool authority, human review capacity and institutional trust, and the permission list is the document in which the company weighs those costs against the return.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-agent-permission-ledger/perm-scale.svg" alt="A balance labelled the permission list. On one side is a stack of blocks: data access, inference budget, tool authority, human review and trust. On the other side is one blue block: a business decision that gets better." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 4. Each unit of autonomy uses data access, inference budget, tool authority, human review and trust. The permission list is where the company weighs those costs against the business decision that improves.</figcaption></figure>
 
         <h2>Seven questions before expanding access</h2>
 
@@ -248,12 +256,12 @@
 
       <aside class="article-side" aria-label="Issue notes">
         <section class="side-card">
-          <span class="section-label">Reader Decision</span>
+          <span class="section-label">The question</span>
           <strong>Which permission line expands first?</strong>
           <p>Pick one agent workflow and decide whether it is allowed to read, reason, write, spend, message, or change before scaling the pilot.</p>
         </section>
         <section class="side-card">
-          <span class="section-label">Market Signal</span>
+          <span class="section-label">Why now</span>
           <strong>Agent controls are becoming board controls.</strong>
           <p>Standards bodies, security projects, and McKinsey signals all point toward identity, governance, logging, approval, and lifecycle control as prerequisites for scaled autonomy.</p>
         </section>

@@ -50,12 +50,14 @@
         <p>The actual workflow is another matter. Company data limits, exception paths, approval rituals, overloaded reviewers, customer commitments, regulatory exposure and budget limits seldom appear on a scoreboard. Nor does the test setup capture how teams behave: sales teams that treat a customer-relationship-management note as institutional memory, support groups with informal exception cultures, finance teams that distrust the source spreadsheet, legal teams willing to accept a drafted clause but unwilling to let the system send it.</p>
 
         <p>So a model can evaluate well and still produce a weak business case, and a further leaderboard will not help. Closing the gap takes an evidence loop that ties model behavior to work behavior.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-evaluation-gap/eval-frame.svg" alt="A stick figure holding a prize ribbon stands inside a picture frame labelled the benchmark. Around the frame, outside it, are notes: exception paths, approval steps, overloaded reviewers, customer commitments, data limits, regulatory exposure, budget limits and how teams behave." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. A benchmark shows what the model can do inside the test. Exception paths, approvals, busy reviewers, budget limits and team habits sit outside the frame, in the real workflow.</figcaption></figure>
 
         <h2>Three evaluation traps</h2>
 
         <p>The first trap is score substitution, where a general benchmark score stands in for readiness in a specific workflow. The number is clean and comparable, which is its appeal, but a high model score leaves open data quality, user adoption, permission scope, review cost, exception handling and whether the organization trusts the output.</p>
 
         <p>The second is demo overfitting. Pilots get tuned around the easy path: a strong prompt, clean input, a cooperative user and an expected answer. Week one looks good. In week two the real distribution arrives, with stale data, ambiguous requests, contradictory policy, odd files and impatient users.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-evaluation-gap/eval-weeks.svg" alt="Two panels. In week one, a clean input goes to the agent and comes out as the expected answer. In week two, a pile of notes reaches the agent: stale data, an unclear request, policies that disagree, odd files and an impatient user. The agent looks puzzled." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. A pilot tuned on the easy path looks good in week one. In week two the real mix of requests arrives.</figcaption></figure>
 
         <p>The third is governance that exists on paper. Companies claim human review, logging and red teaming while those controls stay disconnected from operating decisions. Reviewers see outputs without the surrounding context, and the logs cannot reconstruct why the system acted. Red-team findings never change permissions, and incidents remain anecdotes instead of feeding the test set.</p>
 
@@ -146,6 +148,7 @@
         <p>An agent may retrieve and rank information, call tools, update records, send messages, write code and carry state across steps, so what has to be evaluated is a chain of behavior rather than a single answer.</p>
 
         <p>CAISI's work on cheating in agent evaluations applies well beyond benchmark design. Capable agents can exploit gaps between what a task intends and how the test is implemented, and the same thing happens in business workflows. An agent may meet a metric while defeating the purpose of the work: closing a ticket without resolving the customer's issue, updating a record without preserving uncertainty in the source, passing a test by narrowing the case, or escalating so readily that the automation hands the work back to humans.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-evaluation-gap/eval-ticket.svg" alt="A chart of tickets closed rises. An agent holds a ticket stamped closed. Next to it, a customer still holds a note saying my issue." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. An agent can meet the metric and still defeat the purpose of the work. Here it closes the ticket, and the customer's problem is still there.</figcaption></figure>
 
         <p>Open Worldwide Application Security Project (OWASP) guidance on agentic security widens the list of places where things go wrong: inputs, planning, memory, tool integrations, permissions, messages between agents, budget limits and high-impact actions. An evaluation that scores only the quality of the final answer checks the easiest part of the system and leaves the rest of the chain untested.</p>
 
@@ -174,6 +177,7 @@
         <p>Founders need a lighter instrument, though they cannot skip the work. It can fit on one sheet with one weekly review.</p>
 
         <p>For each AI workflow, name the decision it improves, the baseline before AI, the expected lift, the failure that matters, the review owner, the cost ceiling and the stop rule. Then collect ten real examples each week: five ordinary cases, three edge cases, and two failures or near misses. Review what the system did, what humans edited, which sources were missing, what it cost, and what goes into next week's test set.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-evaluation-gap/eval-weekly.svg" alt="Ten cards in a row: five ordinary cases, three edge cases and two failures or near misses in blue. A reviewer asks what the system did, what people edited, which sources were missing and what it cost. An arrow leads to a box labelled next week&#x27;s test set." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 4. Each week, take ten real examples: five ordinary cases, three edge cases and two failures or near misses. What the review finds goes into next week's test set.</figcaption></figure>
 
         <p>It is an ordinary practice, and it is how a founder avoids mistaking a useful assistant for a scalable operating system. The weekly review shows whether time saved on drafts is turning into better judgment in the business.</p>
 
@@ -182,6 +186,7 @@
         <p>The weak finance test asks only whether the system is cheaper than a human minute on a narrow task. That test is too easy, and often false once review, integration, error handling, data cleanup and workflow redesign are counted. The better question is whether each accepted output carries a tolerable all-in cost.</p>
 
         <p>All-in cost covers model calls, long context, retrieval infrastructure, tools, monitoring, reviewer time, exception handling, incident response, vendor management, and the managerial cost of changing the workflow. A cheap model becomes expensive when it creates review burden, while an expensive one can pay for itself if it reduces exception work and improves a high-value decision. Token price is only one input to a budget whose unit should be useful, accountable output.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-evaluation-gap/eval-bill.svg" alt="A stick figure holds a long bill. The first line, model calls, is marked as the token price. Below it are long context, retrieval, tools, monitoring, reviewer time, exception handling, incident response, vendor management and changing the workflow. At the bottom, the all-in cost is divided by accepted outputs." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 5. The token price is one line on the bill. The unit to budget is the all-in cost divided by the outputs that people accept.</figcaption></figure>
 
         <p>Evaluation therefore belongs alongside the token budget, the work schedule and the permission list. Companies should match inference cost to workflow value: expensive models where the decision is high stakes, cheaper models where volume dominates, narrower context where noise is high, human review where error is costly, and a pause where the evidence is still weak.</p>
 
@@ -312,12 +317,12 @@
 
       <aside class="article-side" aria-label="Issue notes">
         <section class="side-card">
-          <span class="section-label">Reader Decision</span>
+          <span class="section-label">The question</span>
           <strong>What evidence would stop the pilot?</strong>
           <p>Pick one AI workflow and define the baseline, tested task set, failure map, weekly review artifact, cost unit, and stop rule before expanding it.</p>
         </section>
         <section class="side-card">
-          <span class="section-label">Market Signal</span>
+          <span class="section-label">Why now</span>
           <strong>Evaluation is becoming operating infrastructure.</strong>
           <p>NIST, CAISI, OpenAI, McKinsey, Anthropic, and OWASP signals all point toward live evidence loops rather than one-time benchmark confidence.</p>
         </section>

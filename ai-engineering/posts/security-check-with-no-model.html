@@ -34,7 +34,8 @@
       </header>
 
       <article class="article-body">
-        <p class="manual-cta">Part of <a href="automations-that-run-without-me.html">Fourteen Automations That Run Without Me</a>.</p>
+
+        <figure class="post-figure post-lead" style="margin:0 0 34px;"><img src="figures/security-check-with-no-model/card.svg" alt="A plain script runs the same six security checks every month and hands a report with one finding to a person." decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"></figure>
 
         <p>Once you run agents on a server you own, you have taken on a small system administration job whether you wanted one or not. There are credential files on that disk. There are ports listening. There are repositories that agents commit to, several times a day, without you reading the diff. The realistic threat is not a targeted attacker. It is entropy: a file that quietly became world-readable, a token pasted into a commit at 1 a.m., a service that started listening on a public interface after a package upgrade.</p>
 
@@ -47,6 +48,8 @@
         <p>My instinct was daily. I was wrong, and the reason generalises.</p>
 
         <p>These checks are stable. File permissions do not change on their own most weeks. The listening ports on a personal server change a few times a year. Running the check daily produces a report that is identical thirty times a month, and a report that is always identical stops being read — which means the one morning it differs, you skim it too. The real failure mode of a security job is not missing a check. It is alert fatigue, which is a failure of the human half of the system.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/security-check-with-no-model/security-fatigue.svg" alt="Left: a long row of identical daily reports; one, in blue, differs. A reader with a half-closed eye skims it like all the others. Right: one monthly report on the first of the month, and a reader who reads it." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. A daily report that is the same every day stops being read, so the day it differs gets skimmed too. A monthly report is an event, and it gets read.</figcaption></figure>
 
         <p>Monthly, on the first of the month, the report is an event. I read it. And because the job also sends a single line to my phone <em>only when something is flagged</em>, silence carries information: nothing changed.</p>
 
@@ -67,7 +70,11 @@
 
         <p><strong>Read-only, always.</strong> The job never changes a permission, never edits a configuration, never installs a package, never restarts a service. It reports. I have been tempted to let it fix a bad file mode automatically — it is a one-line change with an obvious verifier, so by my own <a href="the-mechanical-check-test.html">mechanical check test</a> it would qualify as automatable. I have not done it, and the reason is worth stating plainly: a process that can repair permissions can also destroy them, and this is the one job whose failure I would not detect by other means. The check that watches everything else should be the least powerful thing on the machine.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/security-check-with-no-model/security-readonly.svg" alt="A stick figure holding a blue clipboard looks at a server with six areas: credential file permissions, repository commits, listening ports, pages behind a login, pending updates and remote access settings. The label says the check looks and writes a report, and never changes a permission, edits a config, installs or restarts." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. The check looks at the server and writes a report. It never changes a permission, edits a configuration, installs a package or restarts a service, so it is the least powerful thing on the machine.</figcaption></figure>
+
         <p><strong>Never write the secret down.</strong> The leak scanner reports a file and a line number. It never reports the matched value, not even partially, not in the report, not in an issue, not in a log line, not in a commit message. This is not paranoia about the report's storage. It is that a security scanner which copies secrets into its own output has built a second, less-guarded copy of every secret it finds — and that output goes into a repository, a chat message, and a log file.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/security-check-with-no-model/security-redact.svg" alt="A config file has a token on line 12. An arrow leads to a blue report: FLAG, key-shaped string in config file, line 12; the value is never written. Below, in grey, three copies of the key sit in a repository, a chat message and a log file, labelled &#x27;if it copied the value: a second, less-guarded copy&#x27;." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. The leak scanner reports the file and the line number, and never the matched value. A report that copied the value would put a second, less-guarded copy of the secret into the repository, a chat message and a log file.</figcaption></figure>
 
         <h2>Degrade, do not fail</h2>
 

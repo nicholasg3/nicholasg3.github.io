@@ -3,268 +3,227 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Nicholas MacGregor Garcia — agentic AI, financial technology, and the institutions that have to absorb both.">
-  <title>Nicholas MacGregor Garcia</title>
+  <meta name="description" content="Nicholas Mac Gregor Garcia — agentic AI, financial technology, and the institutions that have to absorb both.">
+  <title>Nicholas Mac Gregor Garcia</title>
+  <link rel="stylesheet" href="/ai-strategy/styles.css">
   <style>
-    :root {
-      --paper: #f6f4ee;
-      --ink: #191713;
-      --muted: #6b665c;
-      --faint: #746e60;
-      --rule: rgba(25, 23, 19, 0.16);
-      --rule-soft: rgba(25, 23, 19, 0.09);
-      --accent: #8a3324;              /* single restrained oxblood */
-      --serif: "Charter", "Bitstream Charter", "Sitka Text", "Iowan Old Style", "Palatino Linotype", Cambria, Georgia, serif;
-      --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --measure: 44rem;
-    }
+    .wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+    main { width: 100%; }
 
-    * { box-sizing: border-box; }
-
-    html { -webkit-text-size-adjust: 100%; }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--serif);
-      font-size: 19px;
-      line-height: 1.62;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    .wrap {
-      max-width: var(--measure);
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    /* ---- Masthead ---- */
     .masthead {
-      padding: 46px 0 22px;
-      border-bottom: 1px solid var(--rule);
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 14px 28px;
+      gap: 12px 24px;
+      padding: 16px 0;
+      border-bottom: 4px solid var(--ink);
     }
 
     .wordmark {
-      font-family: var(--serif);
-      font-size: 21px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-decoration: none;
     }
 
-    .nav {
-      font-family: var(--sans);
-      font-size: 13px;
-      letter-spacing: 0.02em;
-      color: var(--muted);
-      display: flex;
-      gap: 20px;
+    .hero {
+      display: block;
+      min-height: 0;
+      padding: 54px 0 32px;
     }
 
-    .nav a { padding-bottom: 2px; border-bottom: 1px solid transparent; transition: border-color .15s, color .15s; }
-    .nav a:hover { color: var(--ink); border-color: var(--accent); }
-
-    @media (max-width: 620px) {
-      .nav { flex-wrap: wrap; gap: 6px 16px; }
-    }
-
-    /* ---- Hero ---- */
-    .hero { padding: 72px 0 68px; border-bottom: 1px solid var(--rule); }
-
-    .eyebrow {
-      font-family: var(--sans);
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+    .eyebrow,
+    .kicker,
+    .proof-label {
       color: var(--accent);
-      margin: 0 0 24px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
       font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
 
-    h1 {
-      margin: 0;
-      font-weight: 600;
-      font-size: clamp(34px, 5.6vw, 54px);
-      line-height: 1.08;
-      letter-spacing: -0.012em;
-      max-width: 22ch;
+    .eyebrow,
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 24px;
+    }
+
+    .eyebrow::before,
+    .kicker::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      flex: none;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      max-width: 1050px;
+      margin: 0 0 24px;
+      font-size: clamp(2.45rem, 5vw, 4.75rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.045em;
     }
 
     .lede {
-      margin: 30px 0 0;
-      font-size: clamp(19px, 2.1vw, 22px);
-      color: #35322b;
-      max-width: 40ch;
+      max-width: 850px;
+      margin: 0;
+      color: var(--graphite);
+      font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+      line-height: 1.5;
     }
 
-    .lede a { border-bottom: 1px solid var(--accent); color: var(--ink); }
-    .lede a:hover { background: rgba(138, 51, 36, 0.08); }
-
-    /* ---- Section scaffolding ---- */
-    section { padding: 60px 0; border-bottom: 1px solid var(--rule); }
-
-    .kicker {
-      font-family: var(--sans);
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--faint);
-      margin: 0 0 34px;
-      font-weight: 600;
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 32px 0 0;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--line);
     }
 
-    /* ---- Selected work: typographic rows, not cards ---- */
+    .proof-item { padding: 18px 18px 18px 0; }
+    .proof-item + .proof-item { padding-left: 18px; border-left: 1px solid var(--line); }
+    .proof-label { display: block; margin-bottom: 7px; }
+    .proof-text { font-family: var(--display); font-size: 1rem; font-weight: 700; line-height: 1.4; }
+    .hero-actions { margin-top: 24px; }
+
+    main > section:not(.hero) {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
     .entry {
       display: grid;
-      grid-template-columns: 8.5rem 1fr;
+      grid-template-columns: 10rem minmax(0, 1fr);
       gap: 8px 26px;
       padding: 22px 0;
-      border-top: 1px solid var(--rule-soft);
+      border-top: 1px solid var(--line);
       align-items: baseline;
+      text-decoration: none;
     }
-    .entry:first-of-type { border-top: 0; }
 
-    .entry-meta {
-      font-family: var(--sans);
-      font-size: 12.5px;
+    .entry-meta,
+    .latest-vertical,
+    .vertical-latest {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.75rem;
       line-height: 1.5;
-      letter-spacing: 0.03em;
-      color: var(--faint);
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
     .entry-title {
-      font-size: 24px;
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 1.45rem;
       line-height: 1.2;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      display: inline;
-      background-image: linear-gradient(var(--accent), var(--accent));
-      background-size: 0% 1px;
-      background-position: 0 100%;
-      background-repeat: no-repeat;
-      transition: background-size .22s ease;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
-    a.entry-link:hover .entry-title { background-size: 100% 1px; }
-    a.entry-link:hover .entry-title { color: var(--accent); }
 
-    .entry-desc { margin: 8px 0 0; color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 46ch; }
+    .entry-link:hover .entry-title { color: var(--accent); text-decoration: underline; }
+    .entry-link:hover { text-decoration: none; }
+    .entry-desc { margin: 8px 0 0; color: var(--graphite); font-size: 1rem; line-height: 1.55; max-width: 75ch; }
+    .entry-arrow { color: var(--accent); }
 
-    .entry-arrow { color: var(--faint); font-family: var(--sans); }
-    a.entry-link:hover .entry-arrow { color: var(--accent); }
-
-    /* ---- Verticals hub ---- */
     .verticals-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--rule);
-      border: 1px solid var(--rule);
-      padding: 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding-right: 6px;
     }
 
     .vertical-card {
-      background: var(--paper);
-      padding: 26px 24px;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      transition: background .15s;
+      gap: 12px;
+      padding: 24px;
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--accent);
+      text-decoration: none;
     }
 
-    .vertical-card:hover { background: #efece2; }
+    .vertical-card:hover { text-decoration: none; }
+    .vertical-name { color: var(--ink); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
+    .vertical-card:hover .vertical-name { color: var(--accent); text-decoration: underline; }
+    .vertical-beat { margin: 0; color: var(--graphite); font-size: 1rem; line-height: 1.5; }
+    .vertical-latest { margin-top: auto; padding-top: 8px; text-transform: none; }
+    .vertical-latest strong { color: var(--ink); font-weight: 600; }
 
-    .vertical-card .vertical-name {
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.008em;
-    }
-
-    .vertical-card .vertical-beat {
-      color: var(--muted);
-      font-size: 15.5px;
-      line-height: 1.5;
-      margin: 0;
-    }
-
-    .vertical-card .vertical-latest {
-      font-family: var(--sans);
-      font-size: 12px;
-      letter-spacing: 0.02em;
-      color: var(--faint);
-      margin-top: auto;
-      padding-top: 6px;
-    }
-
-    .vertical-card .vertical-latest strong { color: var(--muted); font-weight: 600; }
-
-    @media (max-width: 620px) {
-      .verticals-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ---- Latest strip ---- */
-    .latest-strip { padding: 44px 0 0; border-top: 0; }
     .latest-strip .latest-row {
       display: grid;
-      grid-template-columns: 6.5rem 1fr;
+      grid-template-columns: 10rem minmax(0, 1fr);
       gap: 4px 20px;
       padding: 14px 0;
-      border-top: 1px solid var(--rule-soft);
+      border-top: 1px solid var(--line);
       align-items: baseline;
     }
-    .latest-strip .latest-row:first-of-type { border-top: 0; }
-    .latest-strip .latest-vertical {
-      font-family: var(--sans);
-      font-size: 11.5px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--faint);
-    }
-    .latest-strip .latest-title { font-size: 17px; }
-    .latest-strip .latest-title a { border-bottom: 1px solid transparent; }
-    .latest-strip .latest-title a:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* ---- About ---- */
-    .about p { margin: 0 0 18px; max-width: 42ch; }
+    .latest-title { font-size: 1.12rem; font-weight: 700; line-height: 1.4; }
+    .latest-title a { text-decoration: none; }
+    .latest-title a:hover { text-decoration: underline; }
+
+    .about p { margin: 0 0 18px; max-width: 75ch; }
     .about p:last-child { margin-bottom: 0; }
-    .about a { border-bottom: 1px solid var(--rule); }
-    .about a:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* ---- Footer ---- */
     footer {
-      padding: 40px 0 64px;
-      font-family: var(--sans);
-      font-size: 13.5px;
-      color: var(--muted);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
+      padding: 32px 0 48px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
     }
-    footer a { border-bottom: 1px solid var(--rule); padding-bottom: 1px; }
-    footer a:hover { border-color: var(--accent); color: var(--ink); }
 
-    @media (max-width: 620px) {
-      body { font-size: 18px; }
-      .hero { padding: 52px 0 48px; }
-      .entry { grid-template-columns: 1fr; gap: 6px; }
-      .entry-meta { margin-bottom: 2px; }
-      .masthead { padding-top: 34px; }
+    @media (max-width: 860px) {
+      .masthead .nav { margin-left: 0; }
+      .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .proof-item:nth-child(3) { padding-left: 0; border-left: 0; }
+      .proof-item:nth-child(n + 3) { border-top: 1px solid var(--line); }
+      .verticals-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero { padding: 36px 0 28px; }
+      .eyebrow { align-items: flex-start; }
+      .eyebrow::before { margin-top: 3px; }
+      .hero h1 { font-size: clamp(2.25rem, 10vw, 2.8rem); }
+      .proof-item { padding: 12px 10px 12px 0; }
+      .proof-item + .proof-item { padding-left: 10px; }
+      .proof-item:nth-child(3) { padding-left: 0; }
+      .proof-text { font-size: 0.95rem; }
+      .entry, .latest-strip .latest-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .vertical-card { padding: 18px; }
+    }
+    .hero.has-art .hero-art { margin: 0; }
+    .hero.has-art .hero-art img { width: 100%; max-width: 100%; height: auto; }
+    @media (min-width: 900px) {
+      .hero.has-art { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.75fr); column-gap: 56px; align-items: center; }
+      .hero.has-art > * { grid-column: 1; }
+      .hero.has-art > .hero-art { grid-column: 2; grid-row: 1 / span 12; max-width: 400px; justify-self: end; }
+    }
+    @media (max-width: 899px) {
+      .hero.has-art { display: flex; flex-direction: column; }
+      .hero.has-art > .hero-art { order: 99; margin-top: 28px; max-width: 360px; width: 100%; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="masthead">
-      <a class="wordmark" href="/">Nicholas MacGregor Garcia</a>
+      <a class="wordmark" href="/">Nicholas Mac Gregor Garcia</a>
       <nav class="nav" aria-label="Primary">
         <a href="ai-strategy/">AI Strategy</a>
         <a href="ai-engineering/">AI Engineering</a>
@@ -277,10 +236,33 @@
     </header>
 
     <main>
-      <section class="hero" style="border-bottom: 1px solid var(--rule);">
-        <p class="eyebrow">Agentic AI · Financial technology · Institutions</p>
-        <h1>Nicholas MacGregor Garcia</h1>
-        <p class="lede">I write and build on agentic AI and financial technology. The three sections below have my writing.</p>
+      <section class="hero has-art">
+        <figure class="hero-art"><img src="/assets/art/home.svg" alt="An archive photo of Singapore harbour with an old stock ticker and a blue block, labelled agents × finance." width="640" height="760" decoding="async"></figure>
+        <p class="eyebrow">AI ENGINEERING × FINTECH × RESEARCH · SINGAPORE</p>
+        <h1>I build AI agents and study AI in finance.</h1>
+        <p class="lede">Lecturer in Information Systems at the National University of Singapore, Deputy Director of the NUS FinTech Lab, and PhD in Information Systems from NYU Stern.</p>
+        <div class="proof-strip">
+          <div class="proof-item">
+            <span class="proof-label">BUILDS</span>
+            <div class="proof-text">Agents that run every night · <a href="/ai-engineering/">engineering notes</a></div>
+          </div>
+          <div class="proof-item">
+            <span class="proof-label">PUBLISHES</span>
+            <div class="proof-text">AAMAS 2025 · ICIS 2024 · arXiv 2026</div>
+          </div>
+          <div class="proof-item">
+            <span class="proof-label">LEADS</span>
+            <div class="proof-text">NUS FinTech Lab partnerships</div>
+          </div>
+          <div class="proof-item">
+            <span class="proof-label">TRAINED</span>
+            <div class="proof-text">PhD NYU Stern · MISM Carnegie Mellon</div>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="button primary" href="/ai-engineering/">Read the engineering notes</a>
+          <a class="button secondary" href="#work">Publications</a>
+        </div>
       </section>
 
       <section id="verticals">
@@ -293,7 +275,7 @@
           </a>
           <a class="vertical-card" href="ai-engineering/">
             <span class="vertical-name">AI Engineering</span>
-            <p class="vertical-beat">Build logs from the AI agents I run every day.</p>
+            <p class="vertical-beat">Engineering notes on AI agents you can trust with real work.</p>
             <span class="vertical-latest">Latest: <strong>The Mechanical Check Test</strong></span>
           </a>
           <a class="vertical-card" href="fintech/">
@@ -423,13 +405,13 @@
 
       <section id="about" class="about">
         <p class="kicker">About</p>
-        <p>Nicholas MacGregor Garcia is a Lecturer in Information Systems at the National University of Singapore and Deputy Director of the NUS FinTech Lab, where he leads industry relations. He teaches financial technology, AI governance, and blockchain, and holds a PhD in Information Systems from NYU Stern.</p>
+        <p>Nicholas Mac Gregor Garcia is a Lecturer in Information Systems at the National University of Singapore and Deputy Director of the NUS FinTech Lab, where he leads industry relations. He teaches financial technology, AI governance, and blockchain, and holds a PhD in Information Systems from NYU Stern.</p>
         <p>His research looks at how organizations actually govern and deploy AI and financial systems — from agent-based simulations of payment infrastructure to the question of who answers for a capable system when it gets something wrong. Most of what is here is still live rather than finished. If something is useful or off, <a href="https://github.com/nicholasg3/nicholasg3" rel="me">find me on GitHub</a>.</p>
       </section>
     </main>
 
     <footer>
-      <span>© 2026 Nicholas MacGregor Garcia</span>
+      <span>© 2026 Nicholas Mac Gregor Garcia</span>
       <span><a href="https://www.comp.nus.edu.sg/disa/people/ngarcia/" rel="me">NUS faculty page</a> · <a href="https://github.com/nicholasg3/nicholasg3" rel="me">github.com/nicholasg3</a></span>
     </footer>
   </div>

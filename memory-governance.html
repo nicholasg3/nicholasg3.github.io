@@ -4,18 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Who Stores What? Split Memory Custody in Agentic AI</title>
+    <link rel="stylesheet" href="/ai-strategy/styles.css">
     <style>
         :root {
-            --bg: #ffffff;
-            --text: #1a1a1a;
-            --text-secondary: #555;
-            --accent: #2563eb;
-            --border: #e5e5e5;
+            --text: var(--ink);
+            --text-secondary: var(--muted);
+            --border: var(--line);
             --max-width: 680px;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: var(--serif);
             background: var(--bg);
             color: var(--text);
             line-height: 1.65;
@@ -29,23 +28,23 @@
         header {
             margin-bottom: 48px;
             padding-bottom: 32px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 4px solid var(--ink);
         }
         h1 {
             font-size: 32px;
             line-height: 1.2;
-            font-weight: 700;
+            font-weight: 800;
             margin-bottom: 16px;
             letter-spacing: -0.02em;
         }
         .meta {
             color: var(--text-secondary);
-            font-size: 15px;
+            font-family: var(--mono);
+            font-size: 0.78rem;
         }
         .meta a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            border-bottom: 1px solid #ccc;
+            color: var(--accent);
+            text-decoration: underline;
         }
         .meta a:hover {
             color: var(--accent);
@@ -53,14 +52,14 @@
         }
         h2 {
             font-size: 24px;
-            font-weight: 600;
+            font-weight: 800;
             margin-top: 48px;
             margin-bottom: 20px;
             letter-spacing: -0.01em;
         }
         h3 {
             font-size: 20px;
-            font-weight: 600;
+            font-weight: 800;
             margin-top: 36px;
             margin-bottom: 16px;
         }
@@ -90,9 +89,9 @@
             margin: 40px 0;
         }
         .cta {
-            background: #f8f9fa;
-            border: 1px solid var(--border);
-            border-radius: 8px;
+            background: var(--bg);
+            border: 2px solid var(--ink);
+            box-shadow: 6px 6px 0 var(--accent);
             padding: 24px;
             margin-top: 40px;
         }
@@ -125,7 +124,7 @@
 <article>
     <header>
         <h1>Who Stores What? Split Memory Custody in Agentic AI</h1>
-        <p class="meta">By <a href="https://nicholasgarcia.com">Nicholas MacGregor Garcia</a> · June 29, 2026</p>
+        <p class="meta">By <a href="https://nicholasgarcia.com">Nicholas Mac Gregor Garcia</a> · June 29, 2026</p>
     </header>
 
     <p>Enterprise language-model agents now handle work that stretches across sessions. They keep customer context, fix mistakes mid-run, enforce policy, and get better over time. That accumulated experience has to live somewhere — and in practice it lives in three places, under two parties who do not fully see each other's writes. That split is the governance problem.</p>
@@ -211,7 +210,7 @@
     </div>
 
     <footer>
-        <p>© 2026 Nicholas MacGregor Garcia. Written from Singapore.</p>
+        <p>© 2026 Nicholas Mac Gregor Garcia. Written from Singapore.</p>
     </footer>
 </article>
 </body>

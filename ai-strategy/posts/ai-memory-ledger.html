@@ -37,6 +37,8 @@
 
         <p>That convenience changes what has to be controlled. A saved memory outlives the session that created it and becomes a standing assumption. Weeks later it can still shape a draft, a recommendation or a customer reply, long after anyone remembers who stored it. For a firm, memory starts to look like a lightweight operating database. Plenty of workflows gain from retention, but each one still needs a memory class, a named approver, a way to inspect what is stored, and an expiry.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-memory-ledger/aml-outlives.svg" alt="A timeline. On the day it was saved, a person adds a blue note, saved: prefers X. A dashed blue line runs along the timeline, labelled the session ends; the note stays. Weeks later the same note is pinned to a new draft. A blue line asks: who stored it? nobody remembers." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. A saved memory outlives the session that created it. Weeks later it can still shape a draft, long after anyone remembers who stored it.</figcaption></figure>
+
         <blockquote>The strategic mistake is to keep treating memory as a personalization setting after it has started to function as policy.</blockquote>
 
         <h2>How the main vendors now persist context</h2>
@@ -141,6 +143,8 @@
 
         <p>Chat history is evidence; memory is instruction. A transcript sits there to be searched later, whereas a memory can reshape the next answer without the user noticing. If the system stores that a manager prefers aggressive sales language, that preference may surface in renewal emails and escalation drafts. A stored note that a client dislikes long implementation timelines can nudge later plans towards optimistic schedules.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-memory-ledger/aml-history.svg" alt="Left, chat history: transcripts in a box, and a person with a magnifying glass, labelled searched later, when someone asks. Right, memory: a blue note reading prefers aggressive sales language is clipped to the assistant, and a blue arrow leads to a renewal email marked aggressive. Label: shapes the next answer, and the user may not notice." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. A transcript waits until someone searches it. A stored memory acts on the next answer, so a saved preference can turn up in a renewal email without anyone choosing it.</figcaption></figure>
+
         <p>Memory therefore needs provenance. Reviewers should be able to see where a fact came from and whether a person saved it or the system inferred it. They should also know how wide its scope is, whether anyone still believes it, which workflows may draw on it, whether the user sees it before it is applied, whether an admin can switch it off, and how a later audit could reconstruct the chain. Without those answers, memory works as soft automation: nobody presses a final button, yet the work has already been bent before a human reviews it.</p>
 
         <h2>Personalization that turns into company policy</h2>
@@ -151,11 +155,15 @@
 
         <p>Organizations therefore need separate lanes, with personal memory for preferences and team memory for shared working context. Official memory should be handled like policy: sourced, dated, approved, change-controlled and easy to revoke.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-memory-ledger/aml-lanes.svg" alt="Three boxes. Personal memory, for preferences, style and current projects, belongs to one person. Team memory, for shared working context, belongs to a team. Official memory, drawn in blue and handled like policy, carries blue ticks for sourced, dated, approved, change-controlled and easy to revoke." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. Separate lanes for memory. Personal memory holds preferences, team memory holds shared working context, and official memory is handled like policy.</figcaption></figure>
+
         <h2>Privacy limits</h2>
 
         <p>Memory moves the privacy question from what a user shared once to what the system keeps reusing. Google, Microsoft, OpenAI and Anthropic each offer user controls, and the details decide whether a product is fit for enterprise work. Controls that suit an individual often fall short for a firm dealing with client confidentiality, regulated data, employee records, litigation holds or cross-border restrictions.</p>
 
         <p>Some facts may be used within a session and then discarded. Others may stay with one person and never cross into a team space. High-value reference material belongs in a sanctioned knowledge base, outside any model's personalization layer, and a short list of categories should never enter an assistant at all. Operators need a table of data classes setting out allowed retention by data type, tool, duration, review path and named authority, with an owner for every class.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-memory-ledger/aml-sort.svg" alt="A stack of facts the assistant meets, with arrows to four bins: used in the session, then discarded; stays with one person; sanctioned knowledge base, outside personalization; and, in blue with a cross, never enters the assistant." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 4. Each class of fact needs a place it is allowed to go. Some are used once and dropped, some stay with one person, reference material goes to a sanctioned knowledge base, and a short list never enters an assistant at all.</figcaption></figure>
 
         <h2>Controls to require before switching memory on</h2>
 
@@ -216,12 +224,12 @@
 
       <aside class="article-side" aria-label="Issue notes">
         <section class="side-card">
-          <span class="section-label">Reader Decision</span>
+          <span class="section-label">The question</span>
           <strong>Which AI memories should persist, and under whose authority?</strong>
           <p>List the workflows where remembered context can shape the next draft, decision, summary, code change, or customer action.</p>
         </section>
         <section class="side-card">
-          <span class="section-label">Market Signal</span>
+          <span class="section-label">Why now</span>
           <strong>AI assistants are moving from chat logs to persistent work context.</strong>
           <p>Model quality still matters. The durable buyer advantage is control over the context those models inherit.</p>
         </section>

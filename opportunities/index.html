@@ -3,20 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Roles and programs Nicholas MacGregor Garcia is helping circulate. Listings expire automatically.">
-  <title>Opportunities — Nicholas MacGregor Garcia</title>
+  <meta name="description" content="Roles and programs Nicholas Mac Gregor Garcia is helping circulate. Listings expire automatically.">
+  <title>Opportunities — Nicholas Mac Gregor Garcia</title>
+  <link rel="stylesheet" href="/ai-strategy/styles.css">
   <style>
     :root {
-      --paper: #f6f4ee;
-      --ink: #191713;
-      --muted: #6b665c;
-      --faint: #746e60;
-      --rule: rgba(25, 23, 19, 0.16);
-      --rule-soft: rgba(25, 23, 19, 0.09);
-      --accent: #8a3324;              /* single restrained oxblood */
-      --serif: "Charter", "Bitstream Charter", "Sitka Text", "Iowan Old Style", "Palatino Linotype", Cambria, Georgia, serif;
-      --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --measure: 44rem;
+      --faint: var(--muted);
+      --rule: var(--line);
+      --rule-soft: var(--line);
+      --measure: 1200px;
     }
 
     * { box-sizing: border-box; }
@@ -27,7 +22,7 @@
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font-family: var(--serif);
+      font-family: var(--sans);
       font-size: 19px;
       line-height: 1.62;
       -webkit-font-smoothing: antialiased;
@@ -35,17 +30,17 @@
     }
 
     .wrap {
-      max-width: var(--measure);
+      width: min(var(--measure), calc(100% - 48px));
       margin: 0 auto;
-      padding: 0 28px;
     }
 
-    a { color: inherit; text-decoration: none; }
+    main { width: 100%; }
+    .wordmark { color: var(--ink); text-decoration: none; }
 
     /* ---- Masthead ---- */
     .masthead {
-      padding: 46px 0 22px;
-      border-bottom: 1px solid var(--rule);
+      padding: 16px 0;
+      border-bottom: 4px solid var(--ink);
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -54,41 +49,30 @@
     }
 
     .wordmark {
-      font-family: var(--serif);
+      font-family: var(--display);
       font-size: 21px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.01em;
     }
 
-    .nav {
-      font-family: var(--sans);
-      font-size: 13px;
-      letter-spacing: 0.02em;
-      color: var(--muted);
-      display: flex;
-      gap: 20px;
-    }
-
-    .nav a { padding-bottom: 2px; border-bottom: 1px solid transparent; transition: border-color .15s, color .15s; }
-    .nav a:hover { color: var(--ink); border-color: var(--accent); }
-    .nav .current { color: var(--ink); padding-bottom: 2px; border-bottom: 1px solid var(--accent); }
+    .nav .current { color: var(--on-accent); background: var(--accent); padding: 8px 10px; font: 600 0.74rem var(--mono); text-transform: uppercase; }
 
     /* ---- Hero ---- */
-    .hero { padding: 72px 0 48px; border-bottom: 1px solid var(--rule); }
+    .hero { min-height: 0; padding: 54px 0 36px; border-bottom: 4px solid var(--ink); }
 
     .eyebrow {
-      font-family: var(--sans);
+      font-family: var(--mono);
       font-size: 12px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent);
       margin: 0 0 24px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     h1 {
       margin: 0;
-      font-weight: 600;
+      font-weight: 700;
       font-size: clamp(34px, 5.6vw, 54px);
       line-height: 1.08;
       letter-spacing: -0.012em;
@@ -98,29 +82,29 @@
     .lede {
       margin: 30px 0 0;
       font-size: clamp(19px, 2.1vw, 22px);
-      color: #35322b;
+      color: var(--graphite);
       max-width: 44ch;
     }
 
     .lede a { border-bottom: 1px solid var(--accent); color: var(--ink); }
-    .lede a:hover { background: rgba(138, 51, 36, 0.08); }
+    .lede a:hover { background: var(--sheet); }
 
     /* ---- Section scaffolding ---- */
     section { padding: 52px 0; border-bottom: 1px solid var(--rule); }
     section:last-of-type { border-bottom: 0; }
 
     .kicker {
-      font-family: var(--sans);
+      font-family: var(--mono);
       font-size: 12px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--faint);
       margin: 0 0 8px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .updated-line {
-      font-family: var(--sans);
+      font-family: var(--mono);
       font-size: 12.5px;
       color: var(--faint);
       margin: 0 0 34px;
@@ -131,21 +115,22 @@
 
     /* ---- Job entries: typographic rows, not cards ---- */
     .job-entry {
-      padding: 30px 0;
-      border-top: 1px solid var(--rule-soft);
+      padding: 24px;
+      margin: 0 6px 24px 0;
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--accent);
     }
-    .job-entry:first-of-type { border-top: 0; padding-top: 0; }
 
     .job-title {
       font-size: 24px;
       line-height: 1.25;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.01em;
       margin: 0;
     }
 
     .job-meta {
-      font-family: var(--sans);
+      font-family: var(--mono);
       font-size: 13.5px;
       letter-spacing: 0.01em;
       color: var(--faint);
@@ -153,11 +138,11 @@
     }
 
     .job-meta .sep { margin: 0 8px; color: var(--rule); }
-    .job-meta strong { color: var(--muted); font-weight: 600; }
-    .job-meta .soon { color: var(--accent); font-weight: 600; }
+    .job-meta strong { color: var(--muted); font-weight: 700; }
+    .job-meta .soon { color: var(--accent); font-weight: 700; }
 
     .job-meta a { color: var(--accent); border-bottom: 1px solid var(--accent); }
-    .job-meta a:hover { background: rgba(138, 51, 36, 0.08); }
+    .job-meta a:hover { background: var(--sheet); }
 
     .job-desc { margin: 16px 0 0; color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 46ch; }
 
@@ -168,7 +153,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--faint);
-      font-weight: 600;
+      font-weight: 700;
       margin: 0 0 8px;
     }
     .job-list ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 16px; line-height: 1.5; }
@@ -194,8 +179,8 @@
       font-size: 11px;
       letter-spacing: 0.03em;
       color: var(--muted);
-      background: rgba(25, 23, 19, 0.055);
-      border-radius: 3px;
+      background: var(--sheet);
+      border: 1px solid var(--line);
       padding: 4px 9px;
     }
 
@@ -211,7 +196,7 @@
     /* ---- Footer ---- */
     footer {
       padding: 40px 0 64px;
-      font-family: var(--sans);
+      font-family: var(--mono);
       font-size: 13.5px;
       color: var(--muted);
       display: flex;
@@ -225,14 +210,16 @@
     @media (max-width: 620px) {
       body { font-size: 18px; }
       .hero { padding: 52px 0 40px; }
-      .masthead { padding-top: 34px; }
+      .masthead { padding-top: 16px; }
+      .nav { margin-left: 0; }
+      .wrap { width: calc(100% - 32px); }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="masthead">
-      <a class="wordmark" href="/">Nicholas MacGregor Garcia</a>
+      <a class="wordmark" href="/">Nicholas Mac Gregor Garcia</a>
       <nav class="nav" aria-label="Primary">
         <a href="/ai-strategy/">AI Strategy</a>
         <a href="/ai-engineering/">AI Engineering</a>
@@ -261,7 +248,7 @@
     </main>
 
     <footer>
-      <span>© 2026 Nicholas MacGregor Garcia</span>
+      <span>© 2026 Nicholas Mac Gregor Garcia</span>
       <span><a href="https://github.com/nicholasg3/nicholasg3" rel="me">github.com/nicholasg3</a></span>
     </footer>
   </div>

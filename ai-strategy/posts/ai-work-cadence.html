@@ -45,9 +45,13 @@
 
         <p>A single prompt can produce a throwaway answer or a board memo. Daily users may be asking for trivia while an occasional user ships a pricing model. A code agent may run for an hour and return a working patch; a manager may hand off the first draft of an operating review and then spend just as long repairing its hidden assumptions. Junior analysts may learn faster, or they may quietly stop building judgment because every blank page now arrives filled. The measures worth tracking are what gets produced and where it is handed to a person.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-work-cadence/cadence-prompts.svg" alt="Two people each send one prompt. The first gets a single sheet, a throwaway answer that is read once. The second gets a thick board memo, marked in blue as handed to the people who decide. A note says the usage count sees one prompt in both cases." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. A usage count records one prompt in both cases. What differs is what gets produced and where it is handed to a person.</figcaption></figure>
+
         <h2>Govern the outputs AI leaves behind</h2>
 
         <p>An artifact is whatever AI leaves behind: a document, a spreadsheet, a pull request, a customer reply, a dashboard, a decision note. Unlike a prompt log, which is hard to govern as business activity, an artifact can be examined. A company can record which category of work it serves, what human review it needs, which downstream system it touches and whether it becomes part of the operating record.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-work-cadence/cadence-tag.svg" alt="An AI session produces a document labelled the artifact. A blue tag hangs from it with four lines to fill in: the work it serves, the review it needs, the system it touches, and whether it becomes part of the record." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. A prompt log is hard to govern as business activity. An artifact can be examined and labelled with the work it serves, the review it needs, the system it touches and whether it joins the operating record.</figcaption></figure>
 
         <p>In the survey slice of Anthropic's report, documents and reports are the most common work output, followed by explanations, email drafts, analyses and summaries. Executives should take that seriously, because it means AI is already writing part of the company's internal memory. At that scale, controls placed only at the edge of the model are not enough; governance has to sit in the workflow, at the point where outputs feed into decisions.</p>
 
@@ -139,9 +143,13 @@
 
         <p>Review a customer-support assistant against ticket surges, since average daily prompts will flatter it. Test a finance agent around close, audit, tax and planning deadlines, and a sales assistant around campaign windows and quarter-end. Judge a coding agent on pull-request throughput, defect rate and review load across the working week instead of on a polished one-off demo. A system that works at 2 p.m. on a calm Wednesday and fails in the Monday morning queue is not ready for production. If it saves drafting time but piles review work up on Friday, the load has simply moved to Friday.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-work-cadence/cadence-week.svg" alt="A week from Monday to Friday. Monday has a tall stack of queued work with the question: does it hold up here? Wednesday has one item and a tick, labelled a calm Wednesday at 2 p.m., where the demo ran. Friday has a blue stack of review work." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. Test an AI system on the busy days. A system that works on a calm Wednesday afternoon may fail in the Monday morning queue, and faster drafting can leave a pile of review work on Friday.</figcaption></figure>
+
         <h2>Name the mode at each step</h2>
 
         <p>A lazy version of the debate asks whether work will be automated or augmented. Real operations rarely divide that neatly, and one workflow often contains both. AI may gather sources unsupervised, draft under light supervision, ask for a human call on ambiguous claims, and then wait for a manager before anything is published. A coding flow may write code, run the tests and propose a patch, yet still need a person to approve the merge.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-work-cadence/cadence-modes.svg" alt="Four stations on one conveyor: gather sources, done by AI alone; draft, under light supervision; ambiguous claims, which need a human call; and publish, which waits for a manager. The last two stations are blue, with a person standing above each." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 4. One workflow can contain several modes. The AI gathers sources alone and drafts under light supervision, a person decides the ambiguous claims, and a manager approves before anything is published.</figcaption></figure>
 
         <p>Anthropic distinguishes modes such as directive delegation, feedback loops, task iteration, learning and validation. The vocabulary helps because "AI-assisted" on its own describes almost nothing, and each workflow should state which mode is permitted at which step. The danger lies in automation nobody has named. A company can accept heavy automation in a bounded extraction task while still requiring human judgment on pricing, diagnosis, hiring, legal, security or anything that affects customers, and the schedule should write that difference down.</p>
 
@@ -152,6 +160,8 @@
         <p>None of this is a clean forecast. The survey is not representative of the labor market as a whole; it reflects Claude users, who skew toward technical and managerial occupations. It does capture the tension managers face, though: AI can make experienced workers faster while shortening the apprenticeship that produces the next generation of experienced workers.</p>
 
         <p>Job redesign belongs in the schedule for that reason. If AI writes the first draft, does the junior analyst still learn to structure an argument? If it produces the research brief, who learns to judge sources? If it handles routine code changes, where does a new engineer develop a feel for debugging? And if it summarizes customer calls, who catches the weak signal the summary dropped? A serious AI strategy has to protect those learning loops deliberately, because a busy team will not keep them going by accident.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-work-cadence/cadence-ladder.svg" alt="A ladder. An experienced worker stands at the top. The lower rungs are blue dashed lines labelled structure an argument, judge sources, a feel for debugging, and catch the weak signal in a call. A junior stands at the bottom." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 5. AI can make experienced workers faster. If it also does the first drafts, the lower rungs where juniors learn to structure arguments, judge sources, debug and catch weak signals need protection.</figcaption></figure>
 
         <h2>A checklist for each workflow</h2>
 
@@ -228,12 +238,12 @@
 
       <aside class="article-side" aria-label="Issue notes">
         <section class="side-card">
-          <span class="section-label">Reader Decision</span>
+          <span class="section-label">The question</span>
           <strong>What rhythm is AI entering?</strong>
           <p>Pick one recurring workflow and name its artifact, frequency, review owner, escalation rule, and protected learning loop.</p>
         </section>
         <section class="side-card">
-          <span class="section-label">Market Signal</span>
+          <span class="section-label">Why now</span>
           <strong>AI is becoming recurring work.</strong>
           <p>Usage data is shifting from chat counts toward artifacts, cadences, delegation modes, and job expectations.</p>
         </section>

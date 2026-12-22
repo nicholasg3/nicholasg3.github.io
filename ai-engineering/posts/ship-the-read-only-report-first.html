@@ -34,9 +34,12 @@
       </header>
 
       <article class="article-body">
-        <p class="manual-cta">Part of <a href="automations-that-run-without-me.html">Fourteen Automations That Run Without Me</a>.</p>
+
+        <figure class="post-figure post-lead" style="margin:0 0 34px;"><img src="figures/ship-the-read-only-report-first/card.svg" alt="A staircase whose first step is a read-only report; later steps that write need their own go-ahead." decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"></figure>
 
         <p>Contacts are the hardest personal data to automate, and the reason is not technical. It is that the cost of a wrong write is asymmetric and delayed. A merge that combines two different people looks fine for months, until you send the wrong person a message that assumes a shared history. A fuzzy match that links a name to the wrong email address poisons every downstream decision quietly. You will not get an error. You will get a slowly degrading picture of your own life.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ship-the-read-only-report-first/ro-merge.svg" alt="Two contact cards for two different people with the same name are merged into one blue record. A row of blue ticks follows, labelled months: looks fine, no error. Then an envelope goes to one of the people, who looks puzzled, with the note a message that assumes a shared history." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. The cost of a wrong write is delayed. A merge that combines two different people raises no error for months, until a message reaches the wrong person.</figcaption></figure>
 
         <p>So the first version wrote nothing.</p>
 
@@ -47,6 +50,8 @@
         <p>One command, read-only, no network writes, safe to run a hundred times in a row: print how much of the people directory has at least one linked channel — an email address, a phone number, a profile — and list exactly where the gaps are.</p>
 
         <p>That is the whole of version one. It took an afternoon. It told me my directory had roughly two and a half percent channel coverage, which was both embarrassing and precisely the thing I needed to know before building anything that depended on the data being good. Every ambitious version of this system I had sketched previously assumed coverage I did not have.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ship-the-read-only-report-first/ro-readonly.svg" alt="Left: the people directory, a grid of contact cards behind blue glass, labelled read, never written. An arrow leads to a report showing a short bar for has a channel and a list of gaps. Below: worst case: a wrong number on a screen; safe to run a hundred times in a row." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. Version one reads the directory and prints a report of coverage and gaps. Because it writes nothing, the worst outcome is a wrong number on a screen.</figcaption></figure>
 
         <p>Three properties made that first slice worth shipping on its own:</p>
 
@@ -78,11 +83,15 @@
 
         <p>Read that list again as a design document, because that is what it is. Nearly every item is a prohibition, and each prohibition encodes a specific way the system could have quietly lied to me. "Missing data reports as unknown, never as overdue" is the difference between a tool that helps and a tool that manufactures guilt from an empty field.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ship-the-read-only-report-first/ro-unknown.svg" alt="A contact record with an empty last contact field. A stamp reading overdue is crossed out, with the note guilt made from an empty field. A blue arrow leads from the empty field to a blue stamp reading unknown. Below: the acceptance test: a missing date reports as unknown." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. Most acceptance tests are prohibitions. This one stops the system from turning an empty date field into an overdue warning.</figcaption></figure>
+
         <h2>Humans do the linking that machines cannot prove</h2>
 
         <p>Identity resolution is the part everyone wants to automate with a model, and it is the part I deliberately did not. Deterministic links — an exact name match, an explicit field in the directory — are applied automatically. Everything else becomes a suggestion in a review file.</p>
 
         <p>I reviewed those suggestions in two sittings. Out of 118 partial matches I approved 80 and rejected 38. A rejection rate near one in three is the entire argument. Had those been applied automatically, roughly a third of them would have been wrong, and I would have had no idea which third. Coverage went from two and a half percent to thirty percent after the first deterministic pass, and past fifty percent after my review — real improvement, none of it guessed.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ship-the-read-only-report-first/ro-review.svg" alt="Top: exact match or explicit field, with a long arrow to linked automatically. Below: partial matches go into a review list, then to a person labelled a human decides. One arrow leads to a blue tick, approved: stored as human confirmed. The other leads to a blue cross, rejected: about one in three." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 4. Deterministic links are applied automatically. Partial matches wait on a review list for a human, who rejected about one in three of them, and each approval is stored as human confirmed.</figcaption></figure>
 
         <p>An approval also upgrades the record's stored method to "human confirmed", with full confidence. The database remembers not just what is linked but <em>how it came to be linked</em>, which means a future version can treat a human-confirmed link differently from an inferred one. Provenance in the schema is cheap at design time and impossible to retrofit honestly.</p>
 

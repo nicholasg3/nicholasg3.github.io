@@ -47,6 +47,8 @@
 
         <p>If the agent acts entirely as the user, the audit trail misleads. The log may say Maria changed the customer record, when what actually happened is that Maria approved an agent to reconcile customer records against a source list, and the agent changed the field after reading an untrusted note. Anyone doing a review, handling an incident or answering a compliance question needs the second version. So does anyone trying to improve the workflow, because a team cannot fix a process when it cannot tell where human judgment stopped and delegated execution started.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/agent-identity-boundary/identity-log.svg" alt="A log line reads &#x27;maria changed the customer record&#x27;. Below it, Maria approves an agent to reconcile records, the agent reads an untrusted note in the page, and the agent changes a field in the customer record." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. The log names only Maria. A review needs the whole chain: Maria approved the task, the agent read an untrusted note, and the agent changed the field.</figcaption></figure>
+
         <p>The risk is greatest in the browser, since that is where most business work already happens. Email, customer relationship management (CRM), finance, human resources (HR), procurement, cloud consoles and document systems all sit behind sessions built for people. A browser agent is easy to adopt because it uses the same screens the employee uses, and that same ease is how authority leaks out.</p>
 
         <h2>Identity control points</h2>
@@ -155,9 +157,13 @@
 
         <p>Browser agents are useful because they can work across systems without waiting for each vendor to build a native integration. The same reach is the source of the risk. A single page mixes trusted controls with third-party comments, hidden instructions, ads, user-generated text and tool metadata, and an agent that cannot keep those apart can be steered by whatever it happens to be reading.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/agent-identity-boundary/identity-page.svg" alt="A stick-figure agent looks at a browser window that is logged in as the user. The page holds the real approve-refund button, two comments, an ad, hidden text telling the agent to ignore its instructions and use the refund tool, and a tool description." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. One logged-in page mixes the real controls with comments, ads, hidden instructions and tool descriptions. The agent reads all of it, so any part of it can steer the agent.</figcaption></figure>
+
         <p>Chrome's WebMCP guidance names two attack surfaces: malicious manifests and contaminated outputs. A tool description can contain hostile instructions, and a site's response can tell the model to ignore its previous instructions or misuse a tool. This is indirect prompt injection arriving in the live, authenticated work the agent was brought in to do.</p>
 
         <p>So the model should not be treated as the control perimeter. The controls belong around identity, authority, tools, confirmations, logs and revocation. A model may reason well and still should not be the only thing between an untrusted page and a privileged action.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/agent-identity-boundary/identity-ring.svg" alt="An untrusted page feeds the model. Between the model and a privileged action (write, spend, send, delete) stand three gates: its own identity, only the tools it needs, and a person who confirms. Each gate writes to a record of every step, and a revoke switch sits beside the action." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. The controls sit between an untrusted page and a privileged action: a separate identity, a narrow set of tools, a human confirmation, a record of each step and a way to revoke. The model is then not the only thing between the page and the action.</figcaption></figure>
 
         <h2>Buyers will ask for agent identity in procurement</h2>
 
@@ -186,6 +192,8 @@
         </ol>
 
         <p>This is enough to stop the worst early mistake, in which a demo that worked quietly becomes a permanent actor inside the business with no clear control points.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/agent-identity-boundary/identity-rule.svg" alt="The person who asked for the work stands apart from an agent that wears its own name badge and carries a small toolbox for reading and drafting. A clock shows that its authority expires. A person behind a gate confirms write, spend, send, delete and approve actions. Below, a record keeps sources, calls, approvals and the final action." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 4. The minimum rule in one picture: the agent has its own name, only the tools the task needs, a person confirms risky actions, every step is recorded, and the authority expires by default.</figcaption></figure>
 
         <h2>Eight questions before an agent gets access</h2>
 
@@ -242,12 +250,12 @@
 
       <aside class="article-side" aria-label="Issue notes">
         <section class="side-card">
-          <span class="section-label">Reader Decision</span>
+          <span class="section-label">The question</span>
           <strong>Where does borrowed identity become unsafe?</strong>
           <p>Pick one agent workflow. Define actor, authority source, session, tool scope, checkpoint, record, and revocation path before expanding access.</p>
         </section>
         <section class="side-card">
-          <span class="section-label">Market Signal</span>
+          <span class="section-label">Why now</span>
           <strong>Agent identity is moving from plumbing to approval logic.</strong>
           <p>NIST, OWASP, and browser-agent guidance treat separable identity, scoped authority, and auditable tool use as conditions for adoption.</p>
         </section>

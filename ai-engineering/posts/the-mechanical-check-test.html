@@ -34,7 +34,8 @@
       </header>
 
       <article class="article-body">
-        <p class="manual-cta">Part of <a href="automations-that-run-without-me.html">Fourteen Automations That Run Without Me</a>.</p>
+
+        <figure class="post-figure post-lead" style="margin:0 0 34px;"><img src="figures/the-mechanical-check-test/card.svg" alt="A signpost asks whether a task has a cheap, certain check; yes runs alone, no goes to a person as a prepared decision." decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"></figure>
 
         <p>People ask the autonomy question in the wrong form. They ask how much they trust the model. Trust is not a property you can schedule against, and it does not survive a model upgrade. The useful form of the question is mechanical: <em>after this task runs, is there a cheap and certain way to know whether it worked?</em> If the answer is yes, the task can run unattended. If the answer is no, the task's job is to prepare a decision for a human, and nothing more.</p>
 
@@ -79,6 +80,8 @@
 
         <p>Tier C deserves attention because of how it is implemented. It is not a rule the daemon checks at runtime. It is the absence of a template. The daemon can only propose projects that exist in its configuration file, and that file contains no template that publishes, mails, or deletes. A job cannot decide to do something it has no vocabulary for. Deny-lists are checked and can be wrong; a missing capability cannot be reasoned around.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/the-mechanical-check-test/check-wall.svg" alt="Left: a door with a padlock, labelled a deny-list, checked at runtime and can be wrong, with a puzzled figure in front of it. Right: a solid brick wall with no door, labelled in blue: publish, send mail, delete, no template, so no door to try." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. A deny-list is a lock that is checked at runtime, and a check can be wrong. Publishing, mail and deletes have no template at all, so the daemon has no door to try.</figcaption></figure>
+
         <h2>What a Tier-A project looks like</h2>
 
         <p>Each template in the configuration carries five parts: a trigger, a tier, a base priority, the command to run, and the check that proves it. Concretely, one of mine says: when a named quality gate is not green for a given piece of writing, run that gate's script against that piece, and treat exit code zero as proof. Another says: when a third job's logs have not been written for seven days, run that job's self-test.</p>
@@ -99,6 +102,8 @@
 
         <p>I tuned the scoring weights twice. I have never regretted the caps. When an automated system misbehaves, the damage is almost always proportional to volume, and volume is the one thing you can bound in advance without understanding the failure.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/the-mechanical-check-test/check-caps.svg" alt="A pile of proposals. An arrow leads to a rack of three blue slots, all full: open issues, at most three; the next one waits. Beside it, a box marked tier-A runs per cycle lets out one blue ticket: 1 run. Below: if it is wrong, it is wrong once per morning." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. The caps bound the damage before anyone understands the failure: at most three managed issues open and one Tier-A run per cycle. The bar to act alone sits higher than the bar to ask.</figcaption></figure>
+
         <h2>The done rule</h2>
 
         <p>This is the part most people skip, and it is where self-directed systems quietly rot. My rule has three clauses:</p>
@@ -110,6 +115,8 @@
         </ol>
 
         <p>Clause three exists because of a specific failure pattern: a job that reports success from the fact that it reached the end of its own script. Reaching the end of a script proves the script ended. A receipt records what was checked, what the check returned, and when. If the receipt is missing, the answer to "did it work?" is no, regardless of what the log says.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/the-mechanical-check-test/check-receipt.svg" alt="Left: a script page that reached its last line and a slip that says success, labelled proves the script ended. An arrow marked what counts as done leads to a blue receipt with four lines: checked, the named gate; returned, exit 0; when, this cycle; written to, the state file. Below: no receipt, the answer is no." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. Reaching the end of a script only proves that the script ended. A receipt records what was checked, what the check returned and when, and without one the answer to did it work is no.</figcaption></figure>
 
         <h2>Applying the test to your own list</h2>
 
@@ -132,6 +139,8 @@
         </div>
 
         <p>The interesting rows are the ones that move. "Summarise the week's messages" is Tier B today. It becomes Tier A the moment you can state a mechanical property the summary must have — every thread in the input appears in the output, no names appear that were not in the source, the length is under a bound. Writing that check is usually more valuable than improving the prompt, and it is the only route by which a task graduates to running alone.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/the-mechanical-check-test/check-graduate.svg" alt="Two steps. On the low step, tier B, a human judges, sits a faint card: summarise the week. A box above lists the check someone wrote, with blue ticks: every input thread appears, no names not in the source, length under a bound. An arrow lifts the card to the high step, drawn in blue: tier A, runs alone." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 4. A task moves up to running alone when someone writes a mechanical check for it. For a weekly summary, the check can test that every thread appears, that no new names appear and that the length stays under a bound.</figcaption></figure>
 
         <p>That is the practical advice hidden in the tier table. You do not expand autonomy by trusting the model more. You expand it by building checks, one at a time, and letting tasks graduate.</p>
 

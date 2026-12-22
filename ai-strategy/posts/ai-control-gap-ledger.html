@@ -47,6 +47,8 @@
 
         <p>AI speeds this up because the same tool can draft, recommend and act. A spreadsheet macro could corrupt its own file. A deployed agent can reach tickets, invoices, customer messages, code and internal approvals, so a failure spreads much further, and an accountability model that does not widen to match exists only on paper.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-control-gap-ledger/gap-reach.svg" alt="A spreadsheet macro reaches only its own file. A deployed agent has lines out to tickets, invoices, customer messages, code and internal approvals. The named owner stands to one side holding only a budget line." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. A macro can damage one file. A deployed agent reaches tickets, invoices, customer messages, code and approvals, while the named owner often holds a budget line and has no view of what the agent touches.</figcaption></figure>
+
         <p>Treating this as an IT inventory problem misses most of it. A tool list says nothing about which decisions a system affects. Procurement records will not tell you which employee connected a model to a workflow last Tuesday, and even a well-drafted compliance policy is no evidence that a business unit can halt a faulty automation before it reaches customers.</p>
 
         <h2>Where the control gap shows up</h2>
@@ -149,11 +151,15 @@
 
         <p>Those decisions have to be built into the systems where the work happens: identity, access, logging, model routing, approval steps, cost ceilings, release gates and incident records. A quarterly policy deck cannot enforce any of them.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-control-gap-ledger/gap-gates.svg" alt="A person stands above a pipe full of small dots that stand for retrievals, tool calls and retries. Three blue gates sit across the pipe: an approval step, a cost ceiling and a release gate." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. People decide which actions need review, what may be spent and what stops the work. The rules then sit inside the system as gates, so they apply to every call without a person reading each one.</figcaption></figure>
+
         <h2>AI spending hides in usage</h2>
 
         <p>The gap is a finance problem as well as a safety one. IBM's 2026 study shows AI taking a larger share of IT budgets while many technology leaders still lack real-time visibility into that spending, which gives CFOs good reason to get involved.</p>
 
         <p>Traditional software spend shows up as seats, contracts and renewals, whereas AI spend leaks out through usage: extra prompts, longer context, retries, pricier models and overlapping subscriptions, each small until a workflow becomes routine. By then the bill reflects a new way of operating, which is much harder to change than a model invoice line renegotiated once a year.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-control-gap-ledger/gap-bill.svg" alt="On the left, one sheet lists seats, contract and renewal for software. On the right, a tall stack of small slips reads extra prompts, longer context, retries, pricier models and overlapping subscriptions." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. Software spend arrives as seats, contracts and renewals. AI spend builds up from many small usage items, and by the time a workflow is routine the stack is a new way of operating.</figcaption></figure>
 
         <p>Price each workflow before expanding it; cutting AI funding across the board is usually a poor first move. Support agents that close costly tickets may justify premium inference, and generic summarizers often won't. Compliance workflows may need expensive logging and review, while brainstorming tools may need a cheaper tier and a hard cap. With an accountability table, these stop being internal arguments and become budget decisions someone can defend.</p>
 
@@ -180,6 +186,8 @@
         <li><strong>Grey:</strong> there is too little visibility to classify it. That is itself a control failure and gives no grounds to keep shipping.</li>
 
         </ul>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-control-gap-ledger/gap-sort.svg" alt="A person sorts the ten workflows with the most at stake into four trays: green to scale, yellow to continue under a cap, red to stop or shrink, and grey, in blue, for workflows nobody can see." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 4. Each high-consequence workflow gets one of four statuses. A workflow in the grey tray cannot be classified, and that lack of visibility is a control failure in its own right.</figcaption></figure>
 
         <p>The result is a shorter AI roadmap. Work with adequate controls goes ahead, and work whose benefit does not justify the uncontrolled obligation pauses. Some work has to be rebuilt around a different model, vendor, data scope or human handoff before it earns another quarter of budget.</p>
 
@@ -211,12 +219,12 @@
       <aside class="article-side" aria-label="Issue notes">
 
         <section class="side-card">
-          <span class="section-label">Reader Decision</span>
+          <span class="section-label">The question</span>
           <strong>Where has AI accountability already outrun control?</strong>
           <p>Audit the ten workflows most likely to affect customers, money, compliance, security, employee work, or institutional memory — then score control before you score ambition.</p>
         </section>
         <section class="side-card">
-          <span class="section-label">Market Signal</span>
+          <span class="section-label">Why now</span>
           <strong>Enterprise AI is becoming an operating-control problem.</strong>
           <p>Adoption, agents, and executive mandates are rising faster than visibility, governance, spend management, and incident response can catch up.</p>
         </section>

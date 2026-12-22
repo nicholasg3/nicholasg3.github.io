@@ -50,14 +50,17 @@
         <p>That held while usage stayed light, experimental or limited by how often people typed prompts. A team could buy a tool, run pilots and accept a loose link between activity and value, and the main question was whether anyone used it.</p>
 
         <p>Agentic systems change the cost structure. A person requests an outcome, and behind that request the system may plan, call tools, query another model and retry a failed path, so a single answer on screen can sit on top of a long chain of inference events.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-token-budget/tokens-chain.svg" alt="A person makes one request and sees one answer on a screen. Below the screen, behind it, is a chain of steps: plan, tool call, ask another model, retry, tool call, check, retry. Each step has a blue token under it." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. One answer on the screen can sit on a long chain of steps behind it. Each step spends tokens.</figcaption></figure>
 
         <p>That gap carries managerial risk. One employee request leaves a trail across the company: the system consumes budget, the vendor records usage, finance gets a bill and security sees a new actor touching its systems. None of those parties decides whether the work was worth doing; someone in the business still has to.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-token-budget/tokens-trail.svg" alt="One request at the top links to three people: the vendor with a usage log, finance with the bill, and security with a note about a new actor. A fourth place, drawn in blue dashes with a question mark, is labelled someone in the business: was it worth doing?" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. One request leaves a trail. The vendor logs the usage, finance gets the bill and security sees a new actor. Someone in the business still has to decide whether the work was worth doing.</figcaption></figure>
 
         <h2>Pricing tokens means pricing work</h2>
 
         <p>Seat pricing taught managers to think in users. Token pricing forces them to think in units of work.</p>
 
         <p>A user can be cheap and wasteful or expensive and valuable. Tokens might buy fraud triage or a useful code review, or they might buy a hallucinated summary, a low-value slide rewrite, or an agent loop that should have stopped five calls earlier. What matters is the judgment or action the token pays for, and what that is worth.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-token-budget/tokens-buys.svg" alt="A small pile of tokens with arrows to five boxes. Fraud triage and a useful code review are marked with blue ticks. A hallucinated summary, a low-value slide rewrite and a loop five calls too long are drawn in grey." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. The same tokens can buy fraud triage or a useful code review, or a hallucinated summary and an agent loop that runs too long. What matters is what the tokens pay for and what that is worth.</figcaption></figure>
 
         <p>I think blanket AI rationing is a crude answer. Forcing every workflow onto a small model can erase the economic value that justified using AI in the first place, while running frontier inference on work that a smaller model, a script or a human decision would handle wastes money in the other direction.</p>
 
@@ -158,6 +161,7 @@
         <p>Once an agent has permissions, spending tokens can mean spending authority. It may read a customer record, update a Customer Relationship Management field or query a privileged database, and each step carries both an inference cost and an authorization cost, so the two should be optimized together.</p>
 
         <p>Without controls, the company has handed a probabilistic worker a company card. For serious workflows, pair the token budget with identity controls: a named human owner, scoped permissions, just-enough access, an audit trail, a step limit, an exception path and a rollback rule.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-token-budget/tokens-card.svg" alt="An agent holds a blue company card and walks past three doors: a customer record, a CRM field and a privileged database. Under each door is a token and a key. At the end is a gate marked step limit, and a named owner with scoped access, an audit trail and a rollback rule." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 4. An agent with permissions spends tokens and authority at each step. Pair the token budget with identity controls: a named owner, scoped access, an audit trail, a step limit and a rollback rule.</figcaption></figure>
 
         <h2>Three rules for founders</h2>
 
@@ -180,6 +184,7 @@
         <p>A single AI cost number hides the decision, and the CFO should refuse to accept one.</p>
 
         <p>Separate token spend into strategic work, operating throughput, employee convenience and waste. Coding assistants that reduce review bottlenecks may deserve more expensive inference than presentation helpers. Fraud agents may justify heavy context retrieval if they reduce loss or escalation. Meeting-summary tools often need a hard ceiling, because the upside is modest and the volume is large.</p>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/ai-token-budget/tokens-split.svg" alt="A box labelled AI cost: one number has arrows to four bins: strategic work, operating throughput, employee convenience and waste." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 5. A single AI cost number hides the decision. Split it into strategic work, operating throughput, employee convenience and waste, and decide each part on its own.</figcaption></figure>
 
         <p>The CFO's job is to price autonomy correctly rather than to suppress consumption, so the budget should reward high-value inference and force low-value workflows to simplify, move to a cheaper model, cache, use a template or stop.</p>
 
@@ -234,12 +239,12 @@
 
             <aside class="article-side" aria-label="Issue notes">
         <section class="side-card">
-          <span class="section-label">Reader Decision</span>
+          <span class="section-label">The question</span>
           <strong>Where should intelligence be spent?</strong>
           <p>Name the workflows that deserve premium inference, hard ceilings, cheaper models, or no AI at all.</p>
         </section>
         <section class="side-card">
-          <span class="section-label">Market Signal</span>
+          <span class="section-label">Why now</span>
           <strong>Token use is becoming strategy.</strong>
           <p>Inference costs are falling, agent usage is rising, and identity standards are catching up. The budget now governs work, not only seats.</p>
         </section>
