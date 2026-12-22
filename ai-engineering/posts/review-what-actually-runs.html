@@ -60,6 +60,8 @@
 
         <p>A heavily-used file that changed last night goes to the top. A rarely-used file that changed last night, and a heavily-used file that has drifted unreviewed for months, compete in the middle. A leaf script nobody calls that has not changed stays at the bottom forever, correctly.</p>
 
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/review-what-actually-runs/review-priority.svg" alt="A hand-drawn chart. The horizontal axis is how often the machine runs a file; the vertical axis is time since anyone read it. A blue dot at the top right is the top of tonight's list; two dots on the same dashed curve compete; a grey dot near the origin is a leaf nobody calls." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. Priority is runs times staleness. Files on the same dashed curve have the same priority.</figcaption></figure>
+
         <p>This is the whole idea of the system: <em>the scarce resource is attention, and attention should be allocated by a formula you can inspect, not by whichever file the model happened to open.</em></p>
 
         <h2>Step three: three files a night</h2>
@@ -84,6 +86,8 @@
         <p>One hard rule does more for signal quality than the rubric does: <strong>never file an issue about style alone. A finding needs a failure scenario — with input X, outcome Y happens.</strong></p>
 
         <p>Models are extremely willing to tell you that a variable name is unclear, that a function is long, or that error handling "could be improved". All of that is true of all code, which makes it worthless as a nightly signal. Requiring a concrete failure scenario forces the model to either demonstrate a real path to a bad outcome, or say nothing. It cuts volume hard, and what survives is worth reading.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/review-what-actually-runs/review-sieve.svg" alt="Paper slips with findings fall into a funnel labelled: name the input and what breaks. Style remarks such as this name is unclear are diverted as true of all code; only the slip saying with input X, Y breaks comes through." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. Style remarks are true of all code, so they never get through. Only a finding with a failure scenario reaches me.</figcaption></figure>
 
         <p>Two supporting rules: never review a file outside the census, and if the model fails or returns unparseable output twice for a file, skip it and log it. Never file a finding you could not parse. A half-understood finding is a future hour wasted.</p>
 
@@ -133,7 +137,7 @@
 
         <p>The case for committing a fix when the syntax check and the self-test pass is a good one. Those are the checks a careful engineer runs before committing, and a reviewer that still asks for a human after they pass has only moved the work back to the human. The trouble is what those checks were written to catch. They existed before the finding, so they almost never exercised the path the finding was about. A patch could pass all of them and still not touch the bug, or quietly break the next case along. The checks proved that nothing old had broken. They could not prove that the new problem was gone.</p>
 
-        <figure class="post-figure" style="margin:34px 0;"><img src="figures/review-what-actually-runs/review-patch.svg" alt="A stick figure labelled the old checks lights up a patched pipe with a blue tick, while a new leak drips from a joint further along, outside the light." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. The old checks light up the patch and pass it. The next leak is further along, where they never looked.</figcaption></figure>
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/review-what-actually-runs/review-patch.svg" alt="A stick figure labelled the old checks lights up a patched pipe with a blue tick, while a new leak drips from a joint further along, outside the light." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 4. The old checks light up the patch and pass it. The next leak is further along, where they never looked.</figcaption></figure>
 
         <p>What does prove it is a test that fails on the old code and passes on the new code, written by a different model from the one that wrote the patch, so the fixer is not grading its own work. I would also allow one fix per file per run. When three fixes land together and something breaks, no one can say which fix caused it.</p>
 
@@ -144,6 +148,8 @@
         <h3>A job that exits cleanly can also do nothing</h3>
 
         <p>I still think an outage in the issue tracker should not turn into a failing review job, for the reason given above. But a job that degrades quietly every night shows green every night. The reviewer should send one alert the first time it degrades on a given day, and a separate check should raise an alarm when no report has arrived for two nights. Its health is the report that reaches me, not its exit code.</p>
+
+        <figure class="post-figure" style="margin:34px 0;"><img src="figures/review-what-actually-runs/review-quiet.svg" alt="A hand-drawn table for Monday, Tuesday and Wednesday. Each night the job shows a blue tick and exit 0. A report arrived only on Monday; Tuesday and Wednesday are empty, marked nothing, and no alarm." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 5. Three green nights. Only one report arrived, and nothing raised an alarm.</figcaption></figure>
 
         <h2>What to copy</h2>
 
