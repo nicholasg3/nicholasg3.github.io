@@ -10,7 +10,7 @@
 |-------|----------|--------|
 | ASEAN AEC Blueprint 2025 | Continue reducing/eliminating NTMs and behind-the-border barriers | https://www.miti.gov.my/miti/resources/AEC_Blueprint_2025.pdf (and asean.org AEC materials) |
 | ISEAS / analysts | Tariffs largely cut; NTBs and national implementation remain hard | ISEAS Perspective 2016/48 and later integration monitors |
-| Live memo (related) | Portfolio of country tests | /blog/posts/asean-market-entry-test.html |
+| Live memo (related) | Portfolio of country tests | /fintech/posts/asean-market-entry-test.html |
 | OECD digital trade reviews (if cited) | Digital trade scale vs still-fragmented regulation | OECD materials referenced in live memo |
 
 ## Facts for essay
