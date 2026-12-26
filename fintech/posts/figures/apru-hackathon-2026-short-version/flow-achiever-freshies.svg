@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="168" viewBox="0 0 640 168" role="img" aria-label="Laju — gig income health">
+  <defs><marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 Z" fill="#101214"/></marker></defs>
+  <rect width="640" height="168" fill="#fffefa"/>
+  <text x="10" y="16" font-family="Georgia,serif" font-size="11" fill="#6d7374">Laju — gig income health</text>
+  <rect x="25.6" y="28" width="128" height="118" rx="6" fill="#fffefa" stroke="#1f6078" stroke-width="2"/>
+  <text x="89.6" y="50" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#101214">Ride-hail driver</text>
+  <text x="89.6" y="66" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#30363a">Lumpy daily income</text>
+  <g transform="translate(89.6,106)" fill="none" stroke="#1f6078" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="-8" cy="6" r="5"/><circle cx="10" cy="6" r="5"/>
+      <path d="M-14,6 L-10,-6 h14 l6,6 h6"/>
+      <path d="M-2,-6 L2,-12 h8 l3,6"/>
+    </g>
+  <path d="M156.6,87.0 L176.2,87.0" stroke="#101214" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="179.2" y="28" width="128" height="118" rx="6" fill="#fffefa" stroke="#30363a" stroke-width="2"/>
+  <text x="243.2" y="50" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#101214">E-wallet / bank</text>
+  <text x="243.2" y="66" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#30363a">Consented trails</text>
+  <g transform="translate(243.2,106)" fill="none" stroke="#30363a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-14" y="-8" width="28" height="18" rx="3"/>
+      <path d="M-14,-2 h28"/>
+      <circle cx="8" cy="2" r="2.5" fill="#30363a" stroke="none"/>
+    </g>
+  <path d="M310.2,87.0 L329.8,87.0" stroke="#101214" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="332.8" y="28" width="128" height="118" rx="6" fill="#fffefa" stroke="#85631c" stroke-width="2"/>
+  <text x="396.8" y="50" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#101214">Health Score</text>
+  <text x="396.8" y="66" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#30363a">Debt–savings path</text>
+  <g transform="translate(396.8,106)" fill="none" stroke="#85631c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-12,8 L-4,8 L0,0 L8,0 L12,-8"/>
+      <circle cx="-12" cy="8" r="2.5" fill="#85631c" stroke="none"/>
+      <circle cx="12" cy="-8" r="2.5" fill="#85631c" stroke="none"/>
+    </g>
+  <path d="M463.8,87.0 L483.4,87.0" stroke="#101214" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="486.4" y="28" width="128" height="118" rx="6" fill="#fffefa" stroke="#a83228" stroke-width="2"/>
+  <text x="550.4" y="50" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#101214">Danamon products</text>
+  <text x="550.4" y="66" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#30363a">Where score allows</text>
+  <g transform="translate(550.4,106)" fill="none" stroke="#a83228" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0,-14 L14,-4 H-14 Z"/>
+      <path d="M-10,-4 V10 M-3,-4 V10 M3,-4 V10 M10,-4 V10"/>
+      <path d="M-14,10 h28"/>
+    </g>
+</svg>

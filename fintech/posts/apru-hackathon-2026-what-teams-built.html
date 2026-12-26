@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Takeaways from co-leading, with Michelle Banawan (Arizona State University), the 2026 Association of Pacific Rim Universities (APRU) Financial Health Frontiers hackathon in Manila: partner depth, constraint design, income smoothing, personal honorable mentions, and resilience for the artificial intelligence (AI) economy.">
+  <title>The 2026 Data, AI &amp; Policy Hackathon in Manila: What the Teams Built and What We Learned | Fintech</title>
+  <link rel="stylesheet" href="/ai-strategy/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">N</span><span><strong>Fintech</strong><small>A vertical by Nicholas Garcia</small></span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html">Fintech</a>
+      <a href="/ai-strategy/">Blog</a>
+      <a href="https://nicholasg3.github.io/" rel="me">Home</a>
+    </nav>
+  </header>
+  <main class="article-main">
+    <header class="article-header">
+      <div class="issue-kicker">Fintech · Public memo</div>
+      <h1>The 2026 Data, AI &amp; Policy Hackathon in Manila: What the Teams Built and What We Learned</h1>
+      <p>What Happens When Students Work on Real Bottlenecks at Real Financial Service Providers</p>
+    <p class="byline">By <a href="https://nicholasg3.github.io/">Nicholas Garcia</a> — Lecturer, National University of Singapore (NUS) School of Computing · Deputy Director, NUS FinTech Lab</p>
+      </header>
+
+    <article class="article-body">
+
+
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/apru-hackathon-2026-what-teams-built/hack-ledger.svg" alt="A shopkeeper at a market stall writes in a blue handwritten ledger. Across a dashed line, a loan officer works through a spreadsheet beside a pile of waiting credit applications." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 1. A neighborhood shopkeeper in Bangladesh keeps sales in a handwritten ledger, while a loan officer reviews credit applications one spreadsheet at a time.</figcaption></figure>
+      <p>Picture a small retailer on <a href="https://shopup.org/">ShopUp</a>, a Bangladesh business-to-business commerce platform that connects mills and manufacturers to neighborhood shops. The shop keeps handwritten receipts. There is no bank loan and no credit-bureau file (the borrowing record lenders usually check). When the owner applies for credit, an officer still works the application cell by cell in Excel. In the rough analysis by 4Bytes (Ahsanullah University of Science and Technology, or AUST, in Bangladesh), the student team that built for these shops, one officer clears about five applications a day, so new-to-credit shops wait longer than they should.</p>
+      <p>That is the kind of bottleneck we asked student teams to sit with: a real constraint that a financial service provider (FSP) already lives with. By FSP I mean a bank, lender, insurer, cooperative, or similar organization that serves people with money products. We wanted teams working on the constraint itself, rather than on a slide about “inclusion.”</p>
+      <p>In November 2026 we closed the in-person final of the 2026 Data, AI &amp; Policy Asia-Pacific (APAC) Hackathon: Financial Health Frontiers, held 4–6 November at the Asian Institute of Management (AIM), a graduate management school in Manila. Twelve finalist teams from ten economies made it to Manila, out of 162 teams and 611 student applicants.</p>
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/apru-hackathon-2026-what-teams-built/hack-funnel.svg" alt="A funnel with three bands: 162 teams applied, with 611 students; 59 proposals endorsed by a partner; and, in blue, 12 finalists from 10 economies, leading to the final in Manila." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 2. The program had 162 teams and 611 student applicants. Fifty-nine proposals came in with the endorsement of a financial service provider, and 12 finalist teams from 10 economies presented in Manila.</figcaption></figure>
+
+      <p>By “we” I mean three organizations. The Association of Pacific Rim Universities (APRU) is a network of leading universities across the Americas, Asia, and Australasia that works on shared policy problems. The NUS FinTech Lab is a member of the APRU family. data.org is a nonprofit that helps social-impact organizations put data and AI to work. I (Nicholas Garcia, NUS) was academic co-lead of the program with <a href="https://www.linkedin.com/in/michelle-banawan-880b11295/">Michelle Banawan</a> of <a href="https://www.asu.edu/">Arizona State University (ASU)</a>, working closely with Christina Schönleber of APRU and Shivam Shukla of data.org.</p>
+
+      <p>A shorter version of this post is <a href="apru-hackathon-2026-short-version.html">here</a>.</p>
+
+      <h2>Why we run this</h2>
+      <p>The United Nations Secretary-General’s Special Advocate for Financial Health (UNSGSA) frames financial health as people’s ability to manage day-to-day finances, build resilience to shocks, plan for the future, and feel confident about their financial lives. Those four dimensions are what we asked teams to build toward.</p>
+      <p>One reason we run the hackathon is to push for greater resilience in the coming AI economy, at three levels.</p>
+      <p>First, the students. Many will face falling labor costs and fewer hiring openings. Upskilling toward managerial, holistic, intrapreneurial, or entrepreneurial skill sets is how they benefit from that shift instead of absorbing it. The work here expands their ability to act with more agency in the world: combining technology, business sense, business development, communication, and an understanding of human impact, rather than depending on a single employer’s ladder.</p>
+      <p>Second, the people those students’ tools are meant to help. They are often the people most exposed to severe shocks in the world economy, which is the resilience dimension the UNSGSA puts at the center of financial health. The ShopUp retailer waiting on a handwritten file is one instance of that; so is a ride-hailing driver with lumpy daily pay, or a seasonal migrant household whose remittance gets misread as steady income. If every team ran its planned 12-month pilot, the teams’ own estimates add up to roughly 2,600 to 35,700 people directly better off, with about 11,500 in the expected case. That is a rough sum across very different groups of people, and I explain where it comes from at the end of this post.</p>
+      <p>Third, the FSPs. Even when funds or skills arrive, many lack the bandwidth or incentives to update internal processes with AI. They keep doing more with the same system instead of using new technology to clear the bottlenecks in it. We train people to see the system, its bottlenecks, and the points where money or people drop out, and to design for those points rather than only proposing a top-down solution.</p>
+
+      <h2>What I took away</h2>
+
+      <h3>1. The client is part of the conversation before any pitch is made</h3>
+      <p>Every finalist needed a signed letter of intent (a written statement that the partner plans to work with the team) from an FSP and at least one conversation with it about its needs before Phase II, the middle stage of the months-long program, closed. Teams had to work on a real constraint the partner already lives with. That meant each team met its likely first client, the organization that would pay for the product and run it, before any pitch was made. Many left Manila with named 90-day milestones.</p>
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/apru-hackathon-2026-what-teams-built/hack-partner.svg" alt="Two students and a partner pass a blue signed letter of intent across a table. The partner says, here is where our process gets stuck. A faint stage to the right is labelled the pitch comes later." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 3. Each finalist talked with its partner about the partner’s needs and had a signed letter of intent before any pitch was made.</figcaption></figure>
+
+      <p>Some partners were further along. Palmera, a Sri Lankan organization that supports about 600 women’s self-help groups (small savings-and-credit circles), told us before the final that it was already planning to use what its student team, FinbridgeAI, had built so it could serve more women. FinbridgeAI estimates that a 12-month pilot with 5,000 members would leave about 1,575 women (between 1,400 and 1,750) in groups whose records are strong enough to support a bank loan application.</p>
+
+      <h3>2. Friction points are where the real unlocks are</h3>
+      <p>The biggest creative unlocks sat in friction points: the places where the design breaks for a real user or a real officer. On Constraint Day at the final we injected additional hard constraints and made teams redesign around what fails. Three examples stuck with me:</p>
+      <ul>
+        <li><strong>VINFINX</strong>, a team from VinUniversity in Vietnam, rewrote a self-service dashboard into an interactive walkthrough after naming the constraint that low-tech users and older adults drop off when features are dense or poorly guided, a confidence problem as much as a user-experience (UX) one. Their partner is <a href="https://www.vietcombank.com.vn/">Vietcombank</a>, a major Vietnamese commercial bank, and the product is MyWealth.</li>
+        <li><strong>4Bytes</strong> (AUST) stopped pretending ShopUp’s handwritten receipts survive optical character recognition (OCR) cleanly. Their design captures receipts at the sales representative, sends flagged fields to a Records Desk (a human review step for figures the system cannot read), and only then scores the file.</li>
+        <li><strong>Achiever Freshies</strong> (NUS) assumed ride-hailing platforms would not hand over earnings application programming interfaces (APIs). Their fallback was bank and e-wallet records that drivers choose to share, through their partner Bank Danamon, an Indonesian bank, plus manual input when automatic feeds fail. <strong>UPlift</strong>, from the University of the Philippines (UP) Tacloban, works with a local savings and credit cooperative. On day two of the final, the team went further on cash-heavy riders: estimate income from fuel spend and local earnings benchmarks, and show a confidence score instead of inventing a clean ledger.</li>
+      </ul>
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/apru-hackathon-2026-what-teams-built/hack-constraint.svg" alt="An organizer holds a blue card that reads new hard limit: some handwriting cannot be read. On a whiteboard, the team's plan has the step from software reads it to score the file crossed out, and a blue detour runs through a records desk where a person checks." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 4. On Constraint Day we added hard limits and the teams redesigned around what fails. 4Bytes sends the figures its software cannot read to a Records Desk, where a person checks them before the file is scored.</figcaption></figure>
+
+      <p>None of those are generic AI answers. They are design responses to missing data, messy paper, and users who will never fill a perfect form, and you only get them by sitting with the friction.</p>
+
+      <h3>3. The cash-flow curve is the financial-health problem</h3>
+      <p>For many of the people these teams served, money arrives unevenly, and that unevenness is itself a financial-health problem. In the book <a href="http://www.portfoliosofthepoor.com/book.asp"><em>Portfolios of the Poor</em></a>, researchers followed households living on about two dollars a day and found families working hard to turn small, unpredictable income into something they could live on. The <a href="https://www.usfinancialdiaries.org/paper-1">U.S. Financial Diaries</a> found the same pattern in American households: families had, on average, more than five months a year when income was more than 25% above or below their monthly average. The <a href="https://finhealthnetwork.org/research/global-financial-health-framework/">Financial Health Network</a>, in its framework for measuring financial health, counts income volatility as a key factor in financial health. When pay comes in bursts, it is harder to cover daily bills and harder to save for a shock.</p>
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/apru-hackathon-2026-what-teams-built/hack-curve.svg" alt="A hand-drawn bar chart of weekly pay with a few tall bars and many short ones. A blue dashed line marks the bills to cover every week, and blue shading marks the weeks when pay falls short." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 5. A sketch of the pattern, with made-up bars. When pay comes in bursts, some weeks fall short of the bills, and it is harder to save for a shock.</figcaption></figure>
+
+      <p>The most surprising build on this theme came from FinTech2027 LT1 (Asian Institute of Management), working with <a href="https://www.uno.bank/">UNO Digital Bank (UNObank)</a>, a Philippine digital bank. The team noticed that many low-income gig and informal earners place small online bets hoping for a windfall, and then have nothing set aside when trouble hits. Their app, UNOBuild, adds a “Swap the bet” button: when someone is about to top up a game wallet, it offers to put the same amount into savings that stay theirs, starting with an emergency cushion. They took a habit people already have and pointed it at a buffer.</p>
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/apru-hackathon-2026-what-teams-built/hack-swap.svg" alt="A gig worker touches a blue swap the bet button on a phone screen that asks, top up the game wallet? An arrow leads from that button to a blue savings jar, labelled an emergency cushion first. The other button, place the bet, leads to faint dice labelled a hoped-for windfall." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 6. UNOBuild’s “Swap the bet” button. When someone is about to top up a game wallet, the app offers to put the same amount into savings that stay theirs, starting with an emergency cushion.</figcaption></figure>
+
+
+<h3>4. The pitch and business model counted as much as the technology</h3>
+      <p>Even a clean cash-flow story still has to land in the room. The three judges at the final weighed pitch clarity, venture potential, and implementation alongside the technical work. They pressed who pays, what the partner already does, and whether a “constraint” was a product gap or an unclear business model. The teams that landed could say, in one breath, who benefits, who pays, what breaks without the partner’s data trail, and the 90-day next step.</p>
+
+      <h2>The winners</h2>
+      <p>Here is who each of the four award-winning teams was building for, and after that two of my own honorable mentions. Each finalist also filed a Fact Sheet, a written brief on its project, and the flow diagrams below come from those.</p>
+
+      <p><strong>1st: 4Bytes</strong> (Ahsanullah University of Science and Technology). That ShopUp retailer again: handwritten receipts, no bureau history, officers stuck in Excel. With ShopUp, 4Bytes built CredLens, a tool that captures receipts at source, sends unreadable figures to a Records Desk, and gives officers a score, loan range, and reasons.</p>
+      <figure class="post-diagram" style="margin:0.8rem 0 1.2rem;max-width:640px;">
+        <img src="figures/apru-hackathon-2026-what-teams-built/flow-4bytes.svg" alt="4Bytes solution flow" style="width:100%;height:auto;display:block;border:1px solid rgba(16,18,20,0.14);background:#fffefa;">
+        <figcaption style="margin-top:0.35rem;color:#68707a;font-size:0.82rem;">4Bytes’s flow diagram from their Fact Sheet: problem, tool, outcome.</figcaption>
+      </figure>
+
+      <p><strong>2nd: FinbridgeAI</strong> (The University of Hong Kong (HKU); The Hong Kong University of Science and Technology (HKUST); University of Colombo; University of Sri Jayawardenapura). Women in self-help groups (SHGs), small member savings-and-lending circles, across Sri Lanka’s North Province send monthly paper forms to <a href="https://palmera.org/">Palmera</a>, a Sri Lankan organization that helps families work toward a living income through entrepreneurship and women’s collectives. Officers retype those forms by hand, and the women still lack a credible credit history for lenders. With Palmera, FinbridgeAI turned WhatsApp photo intake and handwriting recognition into structured records and an alternative credit score.</p>
+
+      <figure class="post-diagram" style="margin:0.8rem 0 1.2rem;max-width:640px;">
+        <img src="figures/apru-hackathon-2026-what-teams-built/flow-finbridgeai.svg" alt="FinbridgeAI solution flow" style="width:100%;height:auto;display:block;border:1px solid rgba(16,18,20,0.14);background:#fffefa;">
+        <figcaption style="margin-top:0.35rem;color:#68707a;font-size:0.82rem;">FinbridgeAI’s flow diagram from their Fact Sheet: problem, tool, outcome.</figcaption>
+      </figure>
+
+      <p><strong>3rd: Achiever Freshies</strong> (National University of Singapore). An Indonesian ride-hailing driver’s pay arrives in unstable daily bursts across apps, with little buffer in a bad week; banks hesitate without a clear view of repayment capacity. With <a href="https://www.danamon.co.id/en">Bank Danamon</a>, an Indonesian commercial bank serving retail and small-business customers, the team built Laju: a Financial Health Score and debt–savings path from e-wallet and bank trails (or careful manual input) so drivers can see their cashflow and reach formal products where the score allows.</p>
+
+      <figure class="post-diagram" style="margin:0.8rem 0 1.2rem;max-width:640px;">
+        <img src="figures/apru-hackathon-2026-what-teams-built/flow-achiever-freshies.svg" alt="Achiever Freshies solution flow" style="width:100%;height:auto;display:block;border:1px solid rgba(16,18,20,0.14);background:#fffefa;">
+        <figcaption style="margin-top:0.35rem;color:#68707a;font-size:0.82rem;">Achiever Freshies’s flow diagram from their Fact Sheet: problem, tool, outcome.</figcaption>
+      </figure>
+
+      <p><strong>Honorable mention (official): Octopus Capital</strong> (The University of Hong Kong). Wives and families of Indian overseas workers in rural areas often have no formal record of recruitment debt or late wages. Trouble shows only after a missed installment or a refused loan, and then informal lenders. With <a href="https://www.sahayogmultistate.com/">Sahayog</a>, an Indian multi-state credit co-operative that serves rural households and women through savings groups and microfinance, the team built FieldLedger, a tool that helps officers record that overseas-linked cash reality early, so the loan can be rescheduled, or the family referred for help, before a payment is missed.</p>
+
+      <figure class="post-diagram" style="margin:0.8rem 0 1.2rem;max-width:640px;">
+        <img src="figures/apru-hackathon-2026-what-teams-built/flow-octopus-capital.svg" alt="Octopus Capital solution flow" style="width:100%;height:auto;display:block;border:1px solid rgba(16,18,20,0.14);background:#fffefa;">
+        <figcaption style="margin-top:0.35rem;color:#68707a;font-size:0.82rem;">Octopus Capital’s flow diagram from their Fact Sheet: problem, tool, outcome.</figcaption>
+      </figure>
+
+      <div class="article-table-wrap" role="region" aria-label="Disclosed awards" tabindex="0">
+        <table class="article-table">
+          <thead>
+            <tr><th>Award</th><th>Team</th><th>Universities</th><th>Partner</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1st</td><td>4Bytes</td><td>AUST (Bangladesh)</td><td><a href="https://shopup.org/">ShopUp</a></td></tr>
+            <tr><td>2nd</td><td>FinbridgeAI</td><td>HKU; HKUST; Colombo; Sri Jayawardenapura</td><td><a href="https://palmera.org/">Palmera</a></td></tr>
+            <tr><td>3rd</td><td>Achiever Freshies</td><td>NUS</td><td><a href="https://www.danamon.co.id/en">Bank Danamon</a></td></tr>
+            <tr><td>Honorable mention</td><td>Octopus Capital</td><td>HKU</td><td><a href="https://www.sahayogmultistate.com/">Sahayog</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>My own honorable mentions</h3>
+      <p>These are personal picks, separate from the four awards named at the final. VINFINX and ClimateCredit are the two that stayed with me after the podium. VINFINX is also the team whose walkthrough is led by Finx, a blue bird mascot in their demo.</p>
+
+      <p><strong>VINFINX</strong> (VinUniversity). In Hanoi, a family’s home is often their main asset and the collateral a loan would lean on, but learning what that property is roughly worth, and whether they are ready to borrow, still means costly bank consultations with no easy way to compare options. Low-tech users and older adults drop off when the app is dense. With Vietcombank, VINFINX built MyWealth: indicative property valuation, cash-flow and credit-readiness guidance inside a step-by-step walkthrough guided by Finx.</p>
+      <figure class="post-diagram" style="margin:0.8rem 0 1.2rem;max-width:640px;">
+        <img src="figures/apru-hackathon-2026-what-teams-built/flow-vinfinx.svg" alt="VINFINX solution flow" style="width:100%;height:auto;display:block;border:1px solid rgba(16,18,20,0.14);background:#fffefa;">
+        <figcaption style="margin-top:0.35rem;color:#68707a;font-size:0.82rem;">VINFINX’s flow diagram from their Fact Sheet: problem, tool, outcome.</figcaption>
+      </figure>
+
+      <p><strong>ClimateCredit</strong> (Korea Advanced Institute of Science and Technology (KAIST); Seoul National University (SNU)). A Korean rice farm hit by extreme weather can see its recent-yield baseline fall, so future crop-disaster coverage shrinks just when the household needs it. Public yield and climate data stop at the municipal level; neighboring paddies are not the same farm. With Heungkuk Fire &amp; Marine Insurance, a Korean non-life insurer, ClimateCredit built a personalized base-yield checker (an enrollment checklist plus weather-exposure engine) so the insurer’s actuaries (the staff who price coverage) and farmers can see a farm-specific insured-amount range instead of one county figure for everyone, with incomplete cases reverting to the regional baseline.</p>
+
+      <figure class="post-diagram" style="margin:0.8rem 0 1.2rem;max-width:640px;">
+        <img src="figures/apru-hackathon-2026-what-teams-built/flow-climatecredit.svg" alt="ClimateCredit solution flow" style="width:100%;height:auto;display:block;border:1px solid rgba(16,18,20,0.14);background:#fffefa;">
+        <figcaption style="margin-top:0.35rem;color:#68707a;font-size:0.82rem;">ClimateCredit’s flow diagram from their Fact Sheet: problem, tool, outcome.</figcaption>
+      </figure>
+
+      <h3>Students presenting</h3>
+      <div class="team-photo-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;margin:1.2rem 0 1.6rem;">
+      </div>
+
+
+      <h2>What the Fact Sheets say we might reach</h2>
+      <p>Each team’s Fact Sheet ended with an estimate: if its tool ran as a 12-month pilot with its partner, how many people would end up better off? The table below gives each team’s low, expected, and high answer. These are the teams’ own estimates, not measured results.</p>
+      <figure class="post-figure" style="margin:34px 0;"><img src="figures/apru-hackathon-2026-what-teams-built/hack-range.svg" alt="A number line from 0 to 36,000 with a bar from about 2,600 to about 35,700 and a blue dot at about 11,500, labelled expected. A blue box reads: the teams' own estimates, not measured results." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid rgba(16,18,20,0.14);"><figcaption class="post-figcaption" style="margin-top:10px;font-size:0.85em;line-height:1.45;color:#5b6167;">Figure 7. If every team ran its planned 12-month pilot, the teams estimate about 11,500 people better off, within a range of roughly 2,600 to 35,700. These are the teams’ own estimates, not measured results.</figcaption></figure>
+
+      <p>Added together, the eleven teams that gave all three numbers come to about 11,500 people in the expected case, within a range of roughly 2,600 to 35,700. Take that total loosely. The teams count different kinds of people (shopkeepers, drivers, farmers, savings-group members), and some Philippine gig workers could be counted twice. Not every build will reach a pilot either; if only one in four does, the expected case is still about 2,900 people.</p>
+      <p>We at the NUS FinTech Lab plan to keep mentoring the teams that choose to carry these projects forward, so that more of these numbers become real.</p>
+      <p>Many teams left Manila with 90-day next steps agreed with their partners, from ShopUp loan officers trying CredLens to Bank Danamon linking drivers’ wallets to Laju. Go back to the shopkeeper with the handwritten ledger: 4Bytes expects that with CredLens, a loan officer could reach a checked credit decision on a shop like that in about three days. Across the finalists, the students got practice for an AI economy, the people these tools serve got products aimed at everyday cash and shocks, and the providers got a fresh look at a bottleneck they live with.</p>
+
+      <div class="article-table-wrap" role="region" aria-label="12-month pilot impact estimates" tabindex="0">
+        <table class="article-table" style="min-width:700px;font-size:0.74rem;">
+          <thead>
+            <tr>
+              <th scope="col">Team</th>
+              <th scope="col">Partner</th>
+              <th scope="col">Who</th>
+              <th scope="col" style="text-align:right;white-space:nowrap;">Low</th>
+              <th scope="col" style="text-align:right;white-space:nowrap;">Expected</th>
+              <th scope="col" style="text-align:right;white-space:nowrap;">High</th>
+              <th scope="col">Ways impacted</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>4Bytes (AUST)</td><td>ShopUp</td><td>Retailers with little credit history</td><td style="text-align:right;white-space:nowrap;">20</td><td style="text-align:right;white-space:nowrap;">100</td><td style="text-align:right;white-space:nowrap;">240</td><td>Borrow: faster thin-file credit decisions</td></tr>
+            <tr><td>FinbridgeAI (HKU; HKUST; Colombo; Sri Jayawardenapura)</td><td>Palmera</td><td>Women in self-help groups</td><td style="text-align:right;white-space:nowrap;">1,400</td><td style="text-align:right;white-space:nowrap;">1,575</td><td style="text-align:right;white-space:nowrap;">1,750</td><td>Borrow / Plan: bank-eligible group records</td></tr>
+            <tr><td>Achiever Freshies (NUS)</td><td>Bank Danamon</td><td>Ride-hailing drivers</td><td style="text-align:right;white-space:nowrap;">480</td><td style="text-align:right;white-space:nowrap;">3,975</td><td style="text-align:right;white-space:nowrap;">18,192</td><td>Spend / Save / Borrow: income smoothing + savings</td></tr>
+            <tr><td>Octopus Capital (HKU)</td><td>Sahayog</td><td>Overseas-worker households</td><td style="text-align:right;white-space:nowrap;">2</td><td style="text-align:right;white-space:nowrap;">15</td><td style="text-align:right;white-space:nowrap;">94</td><td>Spend / Borrow: early warning before a miss</td></tr>
+            <tr><td>VINFINX (VinUniversity)</td><td>Vietcombank</td><td>Potential borrowers</td><td style="text-align:right;white-space:nowrap;">1</td><td style="text-align:right;white-space:nowrap;">12</td><td style="text-align:right;white-space:nowrap;">70</td><td>Borrow / Plan / Confidence: pre-loan readiness</td></tr>
+            <tr><td>ClimateCredit (KAIST; SNU)</td><td>Heungkuk</td><td>Insured rice farms</td><td style="text-align:right;white-space:nowrap;">5</td><td style="text-align:right;white-space:nowrap;">30</td><td style="text-align:right;white-space:nowrap;">105</td><td>Resilience: personalised climate cover</td></tr>
+            <tr><td>S-Quad (Utkal; Ravenshaw; Fakir Mohan)</td><td>Global Finance &amp; Technology Network (GFTN), a not-for-profit set up by the Monetary Authority of Singapore (MAS), Singapore’s central bank</td><td>Seasonal migrant households</td><td style="text-align:right;white-space:nowrap;">15</td><td style="text-align:right;white-space:nowrap;">104</td><td style="text-align:right;white-space:nowrap;">366</td><td>Spend / Save / Borrow / Plan: lean-season cash flow</td></tr>
+            <tr><td>kami bersama Allah SWT (Melbourne)</td><td>Amartha, an Indonesian lender to women-led rural businesses</td><td>Women micro-entrepreneurs</td><td style="text-align:right;white-space:nowrap;">495</td><td style="text-align:right;white-space:nowrap;">4,620</td><td style="text-align:right;white-space:nowrap;">12,375</td><td>Spend / Plan / Resilience: budgeting + shock alerts</td></tr>
+            <tr><td>F4 (American University of Phnom Penh; East Asia Management University)</td><td>KB PRASAC Bank (Cambodian commercial bank)</td><td>Market vendors</td><td style="text-align:right;white-space:nowrap;">3</td><td style="text-align:right;white-space:nowrap;">9</td><td style="text-align:right;white-space:nowrap;">18</td><td>Plan / Borrow: bookkeeping that builds credit readiness</td></tr>
+            <tr><td>UPlift (UP Tacloban)</td><td>Perpetual Help Multi-Purpose Cooperative (PHCCI-MPC), a savings and credit cooperative in Tacloban</td><td>Gig workers / riders</td><td style="text-align:right;white-space:nowrap;">4</td><td style="text-align:right;white-space:nowrap;">100</td><td style="text-align:right;white-space:nowrap;">450</td><td>Spend / Resilience: AI income smoothing</td></tr>
+            <tr><td>FinTech2027 LT1 (AIM)</td><td>UNObank</td><td>Gig earners</td><td style="text-align:right;white-space:nowrap;">200</td><td style="text-align:right;white-space:nowrap;">980</td><td style="text-align:right;white-space:nowrap;">2,000</td><td>Save / Plan: micro-invest without locking liquidity</td></tr>
+            <tr><td>FinVerse (Mindanao)</td><td>Davao Coca-Cola Plant Employees Cooperative, a workplace cooperative</td><td>Co-op applicants</td><td style="text-align:right;white-space:nowrap;">—</td><td style="text-align:right;white-space:nowrap;">—</td><td style="text-align:right;white-space:nowrap;">—</td><td>Spend / Borrow: no low, expected, and high count given</td></tr>
+            <tr style="font-weight:700;"><td colspan="3">Sum of the 11 teams that gave low, expected, and high counts (rough)</td><td style="text-align:right;white-space:nowrap;">2,625</td><td style="text-align:right;white-space:nowrap;">11,520</td><td style="text-align:right;white-space:nowrap;">35,660</td><td>Team self-estimates; mixed units</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.9rem;color:#68707a;">Counts are people with a better outcome over a 12-month pilot. Achiever Freshies’ member counts are 20,000, 30,000, and 50,000. F4 counts vendors whose records improve. FinbridgeAI’s outcome is bank-eligibility of group records, not loans made.</p>
+
+
+      <h2>Join us for the next one</h2>
+      <p>We are already looking forward to the next iteration of this work. If you want to join as a sponsor, a judge, or a mentor, please reach out.</p>
+      <p>The same invitation goes to any organization or department (government, non-governmental organization, private sector, or a Web3 team) that wants students to sit with its friction points, bottlenecks, or capacity constraints and look for technological unlocks. We liked pairing teams with specific service providers this year, and we can put interested partners on a shortlist for future students to contact.</p>
+      <p>APRU convened and ran the program, drawing on its partner network across the Asia-Pacific region and its expertise in experiential learning for impact. This year Cognizant came in as a partner; in a previous edition we worked with Google.org; both times we worked with <a href="https://data.org/">data.org</a>, which was founded by the Mastercard Center for Inclusive Growth and The Rockefeller Foundation.</p>
+      <p>We are especially looking for partners in the venture capital and entrepreneurship space who want to advise and nurture these builds as they become social enterprises. That includes large organizations that run their own venture-building or innovation arms, with one foot in a big institution and one foot in building new ventures; that mix of experience is exactly what these teams need.</p>
+      <p>You can find me on <a href="https://www.linkedin.com/in/nickmacgregorgarcia">LinkedIn</a> or through <a href="https://nicholasg3.github.io/">this site</a>.</p>
+<h2>Thanks</h2>
+      <p>Thanks to the student teams who stayed with a hard brief for months; to <a href="https://aim.edu/">AIM</a> for hosting; to <a href="https://www.apru.org/">APRU</a>, <a href="https://data.org/">data.org</a>, <a href="https://www.cognizant.com/">Cognizant</a>, and <a href="https://nasscom.in/">NASSCOM</a> for building this with the <a href="https://fintechlab.nus.edu.sg/">NUS FinTech Lab</a>; to the mentors and the speakers in Financial Health CANversations, the training series for the teams; and to <a href="https://www.linkedin.com/in/piercelance">Lance Pierce</a> of data.org, Joey Marquez, and Tuyen Nguyen of <a href="https://www.silverlion-enterpriseimpact.com/">Silver Lion Enterprise Impact</a> for judging in Manila.</p>
+
+      <p>Program overview: <a href="https://www.apru.org/event/2026-hackathon-financial-health-frontiers/">APRU event page</a>. Launch note: <a href="https://www.apru.org/news/apru-data-org-and-cognizant-launch-hackathon/">APRU / data.org / Cognizant launch</a>. Photo album: <a href="https://www.flickr.com/photos/apru/sets/72177720336378850/">APRU Flickr set</a>. Financial-health framing: <a href="https://www.unsgsa.org/financial-health">UNSGSA</a>.</p>
+
+      <section class="source-notes" aria-labelledby="src">
+
+      <h2 id="src">References</h2>
+
+      <ul>
+
+        <li>Association of Pacific Rim Universities. (2026). <em>2026 Data, AI &amp; Policy APAC Hackathon: Financial Health Frontiers</em>. <a href="https://www.apru.org/event/2026-hackathon-financial-health-frontiers/">https://www.apru.org/event/2026-hackathon-financial-health-frontiers/</a></li>
+
+        <li>Association of Pacific Rim Universities. (2026, November 5). <em>APRU, data.org and Cognizant launch hackathon to strengthen financial health and economic resilience across Asia-Pacific</em>. <a href="https://www.apru.org/news/apru-data-org-and-cognizant-launch-hackathon/">https://www.apru.org/news/apru-data-org-and-cognizant-launch-hackathon/</a></li>
+
+        <li>APRU International Secretariat. (2026). <em>Data, AI &amp; Policy APAC Hackathon: Financial Health Frontiers</em> [Photo album]. Flickr. <a href="https://www.flickr.com/photos/apru/sets/72177720336378850/">https://www.flickr.com/photos/apru/sets/72177720336378850/</a></li>
+
+        <li>Collins, D., Morduch, J., Rutherford, S., &amp; Ruthven, O. (2009). <em>Portfolios of the poor: How the world’s poor live on $2 a day</em>. Princeton University Press. <a href="http://www.portfoliosofthepoor.com/book.asp">http://www.portfoliosofthepoor.com/book.asp</a></li>
+
+        <li>Farrell, D., &amp; Greig, F. (2015). <em>Weathering volatility: Big data on the financial ups and downs of U.S. individuals</em>. JPMorgan Chase Institute. <a href="https://www.jpmorganchase.com/institute/all-topics/household-financial-health/report-weathering-volatility">https://www.jpmorganchase.com/institute/all-topics/household-financial-health/report-weathering-volatility</a></li>
+
+        <li>Farrell, D., &amp; Greig, F. (2016). <em>Paychecks, paydays, and the online platform economy: Big data on income volatility</em>. JPMorgan Chase Institute. <a href="https://www.jpmorganchase.com/institute/all-topics/labor-markets-and-workforce/report-paychecks-paydays-and-the-online-platform-economy">https://www.jpmorganchase.com/institute/all-topics/labor-markets-and-workforce/report-paychecks-paydays-and-the-online-platform-economy</a></li>
+
+        <li>Financial Health Network. (2017, March 10). <em>Global financial health framework</em>. <a href="https://finhealthnetwork.org/research/global-financial-health-framework/">https://finhealthnetwork.org/research/global-financial-health-framework/</a></li>
+
+        <li>United Nations Secretary-General’s Special Advocate for Financial Health. (n.d.). <em>Financial health</em>. Retrieved December 27, 2026, from <a href="https://www.unsgsa.org/financial-health">https://www.unsgsa.org/financial-health</a></li>
+
+        <li>U.S. Financial Diaries. (n.d.). <em>Paper 1: Income gain and volatility</em>. Retrieved December 27, 2026, from <a href="https://www.usfinancialdiaries.org/paper-1">https://www.usfinancialdiaries.org/paper-1</a></li>
+
+        <li>wakeupat4am. (n.d.). <em>VinFinx-APRU-Grand-Final-Demo</em> [Source code]. GitHub. Retrieved December 27, 2026, from <a href="https://github.com/wakeupat4am/VinFinx-APRU-Grand-Final-Demo">https://github.com/wakeupat4am/VinFinx-APRU-Grand-Final-Demo</a></li>
+
+      </ul>
+
+      </section>
+    </article>
+
+    <aside class="article-side" aria-label="Issue notes">
+      <section class="side-card">
+        <span class="section-label">The program</span>
+        <strong>At a glance</strong>
+        <p>Joint organizers: <a href="https://www.apru.org/">Association of Pacific Rim Universities (APRU)</a>, <a href="https://data.org/">data.org</a>, <a href="https://www.cognizant.com/">Cognizant</a>, the <a href="https://fintechlab.nus.edu.sg/">National University of Singapore (NUS) FinTech Lab</a>, and <a href="https://nasscom.in/">National Association of Software and Service Companies (NASSCOM)</a>, with the <a href="https://aim.edu/">Asian Institute of Management (AIM)</a> as host of the Manila final. The program ran in stages. Phase II was the mid-program stage where teams submitted proposals endorsed by a financial service provider (FSP), meaning a bank, insurer, cooperative, or similar partner signed on. Fifty-nine such proposals came in. Phase III, the last stage, selected 12 finalist teams from 10 economies for the in-person final in Manila, 4–6 November. Judges: <a href="https://www.linkedin.com/in/piercelance">Lance Pierce</a> of data.org, Joey Marquez, and Tuyen Nguyen of <a href="https://www.silverlion-enterpriseimpact.com/">Silver Lion Enterprise Impact</a>. The judges gave four official awards, described in the post.</p>
+      </section>
+      <section class="side-card">
+        <span class="section-label">Why we run this</span>
+        <strong>Resilience for the artificial intelligence (AI) economy, and real financial-health impact.</strong>
+        <p>Students, vulnerable communities, and FSPs need tools that still work under real limits. We score against the United Nations Secretary-General’s Special Advocate for Financial Health (UNSGSA) dimensions: day-to-day cash, shock resilience, planning, and confidence.</p>
+      </section>
+      <section class="side-card">
+        <span class="section-label">What surprised us</span>
+        <strong>Real partner constraints beat clever AI demos.</strong>
+        <p>FSP partners grounded the designs. Teams that mapped the process, its cost, and who benefits did better than teams with general AI ideas. Friction we injected at the final (Constraint Day) unlocked the best creative fixes. Next time I would put more weight on storytelling and business strategy.</p>
+      </section>
+    </aside>
+  </main>
+  <footer class="site-footer"><span>Fintech</span><a href="/ai-strategy/">Blog</a></footer>
+</body>
+</html>
